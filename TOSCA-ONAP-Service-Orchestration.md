@@ -44,6 +44,7 @@ A TOSCA orchestrator, upon encountering the `my_server` node while installing a 
 ## ONAP From A TOSCA Perspective
 
 ONAP consists of many projects and many services which must be orchestrated to deliver project objectives.  At the service orchestration level, there are a few key internal services which must be coordinated to deliver network services to users.  Each of these has an API that can be modeled as TOSCA components.  Some key projects/services:
+
 * AAI - Active and Available Inventory.  A system-scope data store for tracking status and inventory.
 * SDNC - Software Defined Networking Controller.  SDN allocation and provisioning.
 * Multi-VIM - Multi-cloud mediation layer.
@@ -51,3 +52,14 @@ ONAP consists of many projects and many services which must be orchestrated to d
 * APPC - VNF Instantiation, configuration and lifecycle management
 * DCAE - Data Collection and Events. Instrumentation and messaging.
 
+One way of thinking about TOSCA modeling is in relation to the grammar of the APIs it models.  Every API represents consists of nouns (what is being operated on), verbs (the operations), and adjectives (properties).  For example, every IAAS compute API has concepts such as servers (noun), cpu and memory (adjectives), and verbs (create, suspend, destroy).  As such, each of the ONAP services described above could be described as a set of TOSCA types.  To describe a NFV service, a designer could assemble an arrangement/topology of nodes and relationships represent the ONAP infrastructure, along with VNF types and their interconnections.
+
+Such an approach ignores service designer experience and implementation hiding however.  A service designer should not be required to understand ONAP infrastructure; a large portion of the design work would involve defining potentially complex relationships between service components and ONAP services.  The knowledge barrier and the complexity barrier represent barriers to adoption of ONAP as a platform.  A negative side effect of including ONAP services in service models is the explicit binding of service models to ONAP implementation, or even to specific releases of ONAP services.  This lack of abstraction and encapsulation is another potential source of frustration, inefficiency, and ultimately the adoption and longer term success of the platform.
+
+So the task of service modeling in ONAP is a balance between power of expression and implementation hiding/abstraction.  Implementation in ONAP/SO can be hidden or abstracted in a few ways:
+
+* Normative ONAP TOSCA types
+* TOSCA orchestrator custom workflows
+* Imperative code (BPMN workflows, adapters)
+
+## Detailed Service Modeling Approach in SO
