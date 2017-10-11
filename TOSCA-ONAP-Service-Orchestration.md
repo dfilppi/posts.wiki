@@ -41,3 +41,13 @@ my_server:
 ```
 A TOSCA orchestrator, upon encountering the `my_server` node while installing a topology, would first recognize the normative `Standard` interface, and then execute each of the lifecycle operations (create,configure,start) in sequence.  Multiple types can be combined in a topology by way of relationships, requirements, and capabilities.  For example, a node type representing a software component (e.g. database), could declare that it *requires* my_server via a hosting relationship.  This relationship would cause the component to be installed on the compute node.  There is far more richness in TOSCA modeling, which is beyond the scope of this post.
 
+## ONAP From A TOSCA Perspective
+
+ONAP consists of many projects and many services which must be orchestrated to deliver project objectives.  At the service orchestration level, there are a few key internal services which must be coordinated to deliver network services to users.  Each of these has an API that can be modeled as TOSCA components.  Some key projects/services:
+* AAI - Active and Available Inventory.  A system-scope data store for tracking status and inventory.
+* SDNC - Software Defined Networking Controller.  SDN allocation and provisioning.
+* Multi-VIM - Multi-cloud mediation layer.
+* OF - Optimization Framework. Homing and change management
+* APPC - VNF Instantiation, configuration and lifecycle management
+* DCAE - Data Collection and Events. Instrumentation and messaging.
+
