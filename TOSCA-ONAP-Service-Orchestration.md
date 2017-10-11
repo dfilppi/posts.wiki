@@ -16,16 +16,28 @@ TOSCA takes an object oriented approach to modeling, including concepts such as 
 my.server.type:
   derived_from: tosca.nodes.Compute
   properties:
-    config_parm1:
+    ssh_public_key_filename:
       type: string
-    config_parm2:
-      type: integer
+    iaas_url:
+      type: string
   attributes:
-    runtime_prop1:
+    ip_address:
       type: string
   interfaces:
     Standard:
       create: scripts/create-instance.sh
       configure: scripts/configure-configure-instance.sh
       start: scripts/start.sh
+      stop: scripts/stop.sh
+      delete: scripts/delete.sh
 ```
+Type definitions are used in topology templates in the form of node templates.  An example usage of the above type:
+```
+my_server:
+  type: my.server.type
+  properties:
+    ssh_public_key_filename: /some/path/mykey.pub
+    iaas_url: http://somecloud.com/compute
+```
+A TOSCA orchestrator, upon encountering the `my_server` node while installing a topology, would first recognize the normative `Standard` interface, and then execute each of the lifecycle operations (create,configure,start) in sequence.  Multiple types can be combined in a topology by way of relationships, requirements, and capabilities.  For example, a node type representing a software component (e.g. database), could declare that it *requires* my_server via a hosting relationship.  This relationship would cause the component to be installed on the compute node.  There is far more richness in TOSCA modeling, which is beyond the scope of this post.
+
