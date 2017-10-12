@@ -81,3 +81,11 @@ In ONAP, APPC is responsible for configuration and management of applications an
 
 ### Multi-VIM
 The Multi-VIM project provides a multi-cloud facade to clients in ONAP.  The initial released version only supports Openstack, and can be supported by TOSCA types implemented using the Openstack APIs.  As multi-VIM matures, the TOSCA support will evolve as well.  Using Multi-VIM fits naturally into the TOSCA type paradigm, with types representing common Openstack entities, including instances, networks, ports, public ips, security group, and so on.  As Multi-VIM evolves, the TOSCA types that represent it will evolve as well to support advanced capabilities such as cloud and image capability matching.
+
+## ARIA and ONAP
+
+The TOSCA orchestrator used in ONAP is [ARIA](http://ariatosca.incubator.apache.org/).  ARIA is an Apache Software Foundation Project which implements the defacto reference implementation of [TOSCA Simple YAML 1.0](http://docs.oasis-open.org/tosca/TOSCA-Simple-Profile-YAML/v1.0/os/TOSCA-Simple-Profile-YAML-v1.0-os.html).  The ARIA project provides a Python library that includes a parser, orchestration/execution engine, and CLI. In order to facilitate integration with the SO project, the following items were delivered in the ONAP Amsterdam Release:
+* A [REST API](https://gerrit.onap.org/r/gitweb?p=so.git;a=tree;f=aria/aria-rest-server) to enable cross language integration into the SO.
+* A [java binding](https://gerrit.onap.org/r/gitweb?p=so.git;a=tree;f=aria/aria-rest-java-client) for the REST API, also to facilitate integration.
+* A lightweight Docker [container](https://gerrit.onap.org/r/gitweb?p=so.git;a=blob;f=packages/docker/src/main/docker/docker-files/Dockerfile.aria) hosting ARIA.
+* A [Multi-VIM](https://gerrit.onap.org/r/gitweb?p=so.git;a=tree;f=aria/multivim-plugin) plugin, based on the [Cloudify](http://cloudify.co) Openstack plugin (http://docs.getcloudify.org/4.1.0/plugins/openstack/).
