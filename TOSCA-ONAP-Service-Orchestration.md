@@ -39,7 +39,7 @@ my_server:
     ssh_public_key_filename: /some/path/mykey.pub
     iaas_url: http://somecloud.com/compute
 ```
-A TOSCA orchestrator, upon encountering the `my_server` node while installing a topology, would first recognize the normative `Standard` interface, and then execute each of the lifecycle operations (create,configure,start) in sequence.  Multiple types can be combined in a topology by way of relationships, requirements, and capabilities.  For example, a node type representing a software component (e.g. database), could declare that it *requires* my_server via a hosting relationship.  This relationship would cause the component to be installed on the compute node.  Hierarchies of types are defines to be traversed by the orchestrator to construct deployments.
+A TOSCA orchestrator, upon encountering the `my_server` node while installing a topology, would first recognize the normative `Standard` interface, and then execute each of the lifecycle operations (create,configure,start) in sequence.  Multiple types can be combined in a topology by way of relationships, requirements, and capabilities.  For example, a node type representing a software component (e.g. database), could declare that it *requires* my_server via a hosting relationship.  This relationship would cause the component to be installed on the compute node.  Hierarchies of types are defined to be traversed by the orchestrator to construct deployments.
 
 <img src="images/onap-service-orch/nodes.png"/>
 
