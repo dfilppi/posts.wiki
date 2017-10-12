@@ -43,8 +43,6 @@ A TOSCA orchestrator, upon encountering the `my_server` node while installing a 
 
 ![TOSCA Nodes](https://github.com/dfilppi/posts/blob/master/images/onap-service-orch/nodes.png)
 
-There is far more richness in TOSCA modeling, which is beyond the scope of this post.
-
 ## ONAP From A TOSCA Perspective
 
 ONAP consists of many projects and many services which must be orchestrated to deliver project objectives.  At the service orchestration level, there are a few key internal services which must be coordinated to deliver network services to users.  Each of these has an API that can be modeled as TOSCA components.  Some key projects/services:
@@ -66,4 +64,9 @@ So the task of service modeling in ONAP is a balance between power of expression
 * TOSCA orchestrator custom workflows
 * Imperative code (BPMN workflows, adapters)
 
-## Detailed Service Modeling Approach in SO
+## Service Modeling Approach Breakdown in SO
+
+### AAI
+AAI interactions in ONAP are ubiquitous.  Creating services, networking elements, VNFs, and application components all require creating, deleting or modifying records in AAI.  To model AAI as a TOSCA type would require a service designer to define connections between the AAI node and every service element node.  This is a component of ONAP that clearly a designer shouldn't need to deal with.  Fortunately, AAI can be hidden in both in ONAP Tosca types and imperative code.  For example, when a service creation request is received by the SO, conventional imperative calls can be made to AAI (from java).  Interactions with other ONAP services, for example APPC or Multi-VIM, can be handled by TOSCA type lifecycle operations.  The Multi-VIM TOSCA API, for example, defines a Network type.  The `create` lifecycle operation, prior to actually calling the Multi-VIM service, calls AAI and registers the creation attempt using properties attached to the Network node in the TOSCA template.
+
+![AAI Interaction](https://github.com/dfilppi/posts/blob/master/images/onap-service-orch/aai-interaction.png)
