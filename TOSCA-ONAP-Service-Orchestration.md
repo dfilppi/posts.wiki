@@ -4,7 +4,7 @@ The ONAP (Open Network Automation Platform) represents the merger of the Open-O 
 
 Software IS automation by definition.  So when considering a high level automation task like orchestration, the natural inclination is to approach it as a traditional software engineering task.  Since the early days of operations automation, scripting has been the workhorse.  This approach, writing a sequence of instructions tailored to an automation objective, is the *imperative* approach.
 
-The *declarative*, or model-driven approach to automation does not do away with imperative programming, but rather seeks to make explicit the underlying objective of the programming in the form of a model.  By expressing the end goal of the automation as a model, the objective of the automation becomes far more comprehensible than reverse engineering code.  Another essential ingredient of the declarative approach is an orchestrator.  The orchestrator interprets models, and automates the execution of imperative code sequences based on the model structure.  The orchestrator can be focused on a particular model and automation target, for example Openstack [HOT/HEAT](https://wiki.openstack.org/wiki/Heat), or it can be very generic and extensible both in terms of model and target automation platform, for example [TOSCA/ARIA](http://ariatosca.incubator.apache.org/).
+The *declarative*, or model-driven approach to automation does not do away with imperative programming, but rather seeks to make explicit the underlying objective of the programming in the form of a model.  By expressing the end goal of the automation as a model, the objective of the automation becomes far more comprehensible than reverse engineering code.  Another essential ingredient of the declarative approach is an orchestrator.  The orchestrator interprets models, and automates the execution of imperative code sequences based on the model structure.  The orchestrator can be focused on a particular model and automation target, for example Openstack [HOT/HEAT](https://wiki.openstack.org/wiki/Heat), or it can be very generic and extensible both in terms of model and target automation platform, for example [TOSCA/ARIA](http://ariatosca.incubator.apache.org/).  A really great read about the imperative/declarative approaches is available from the [University of Stuttgart](https://www.thinkmind.org/download.php?articleid=patterns_2017_2_30_78006).
 
 ## TOSCA Modeling
 
@@ -89,3 +89,12 @@ The TOSCA orchestrator used in ONAP is [ARIA](http://ariatosca.incubator.apache.
 * A [java binding](https://gerrit.onap.org/r/gitweb?p=so.git;a=tree;f=aria/aria-rest-java-client) for the REST API, also to facilitate integration.
 * A lightweight Docker [container](https://gerrit.onap.org/r/gitweb?p=so.git;a=blob;f=packages/docker/src/main/docker/docker-files/Dockerfile.aria) hosting ARIA.
 * A [Multi-VIM](https://gerrit.onap.org/r/gitweb?p=so.git;a=tree;f=aria/multivim-plugin) plugin, based on the [Cloudify](http://cloudify.co) Openstack plugin (http://docs.getcloudify.org/4.1.0/plugins/openstack/).
+
+For the Beijing release, a full TOSCA/ARIA path is planned, which includes the previously discussed hybrid BPMN/TOSCA service creation path.  This effort includes connecting the parts delivered in Amsterdam, but broadens substantially to other ONAP services that will be integrated:
+* The development of TOSCA types for [OF](https://wiki.onap.org/pages/viewpage.action?pageId=3247288), [APPC](https://wiki.onap.org/pages/viewpage.action?pageId=3246996), and potentially [MultiVIM](https://wiki.onap.org/pages/viewpage.action?pageId=3247262).
+* [Service designer](https://wiki.onap.org/pages/viewpage.action?pageId=3246935) (SDC) integration of the TOSCA types.
+* SDNC and OF ONAP TOSCA types recognition/coordination.
+* SO BPMN/adapter/ARIA coordination/handoff (via TOSCA inputs).
+* Python [DMaaP](https://wiki.onap.org/pages/viewpage.action?pageId=3247130) API and related APPC TOSCA types.
+* ONAP aware ARIA workflows
+* [DCAE](https://wiki.onap.org/pages/viewpage.action?pageId=3247121) initialization.
