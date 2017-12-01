@@ -24,7 +24,9 @@ Wait configuration includes the following subconfiguration options:
 * `wait_time` - the number of seconds to wait.  Ignored if `wait_for_service` is false.
 * `wait_expression` - if defined, and the service and outputs are available, the `wait_expression` serves as a final barrier to copying the outputs.  `wait_expression` is a string value that is a Python boolean expression.  The expression can use Python built-ins and reference requested outputs.  For example, if a target service exposes a boolean output called `available`, a wait_expression can be as simple as `available`.  On the other hand, something more complex like `output1 > output2 and len(output3) < 5` is possible.  It should be noted that outputs that have names that collide with the Python namespace will make this feature unusable.
 
-## Implementation
+## Implementation Details
+Native plugins for ARIA are a work in progress at this point.  On the other hand, Cloudify plugins can be used with ARIA by means of the [Cloudify ARIA extensions](https://github.com/cloudify-cosmo/aria-extension-cloudify).  Using the extension, Cloudify plugins can be used with ARIA.  The only caveat is that the Cloudify DSL definitions (i.e. typically `plugin.yaml`) need to be translated to TOSCA DSL.  So the approach taken for the service proxy plugin was to write a Cloudify native plugin, but putting TOSCA DSL in the plugin.yaml.
+Cloudify already has a proxy plugin, which is included in the [Cloudify Utilities Plugin](https://github.com/cloudify-incubator/cloudify-utilities-plugin), so why not just translate the relevant DSL and avoid coding something new?  A couple reasons.  First, the Cloudify proxy plugin relies on the Cloudify REST API, so it's useless for ARIA.  Secondly, many features of the Cloudify proxy plugin supply functionality provided by substitution mapping in TOSCA, and so are irrelevant. 
 
 ## Areas For Improvement
 * True proxy capability
