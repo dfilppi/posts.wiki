@@ -26,7 +26,22 @@ Wait configuration includes the following subconfiguration options:
 
 ## Implementation Details
 Native plugins for ARIA are a work in progress at this point.  On the other hand, Cloudify plugins can be used with ARIA by means of the [Cloudify ARIA extensions](https://github.com/cloudify-cosmo/aria-extension-cloudify).  Using the extension, Cloudify plugins can be used with ARIA.  The only caveat is that the Cloudify DSL definitions (i.e. typically `plugin.yaml`) need to be translated to TOSCA DSL.  So the approach taken for the service proxy plugin was to write a Cloudify native plugin, but putting TOSCA DSL in the plugin.yaml.
+
 Cloudify already has a proxy plugin, which is included in the [Cloudify Utilities Plugin](https://github.com/cloudify-incubator/cloudify-utilities-plugin), so why not just translate the relevant DSL and avoid coding something new?  A couple reasons.  First, the Cloudify proxy plugin relies on the Cloudify REST API, so it's useless for ARIA.  Secondly, many features of the Cloudify proxy plugin supply functionality provided by substitution mapping in TOSCA, and so are irrelevant. 
+
+The definition, skipping the properties discussed above, is very simple:
+```yaml
+node_types:
+
+  aria.serviceproxy.ServiceProxy:
+    derived_from: tosca.nodes.Root
+...
+    interfaces:
+      Standard:
+        type: tosca.interfaces.node.lifecycle.Standard
+        create:
+          implementation: aria-service-proxy-plugin > aria_service_proxy.tasks.proxy_connect
+```
 
 ## Areas For Improvement
 * True proxy capability
