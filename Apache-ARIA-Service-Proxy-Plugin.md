@@ -1,0 +1,3 @@
+## Introduction
+The Apache [ARIA](http://ariatosca.incubator.apache.org/) project, is an [OASIS TOSCA](http://docs.oasis-open.org/tosca/TOSCA-Simple-Profile-YAML/v1.0/csprd01/TOSCA-Simple-Profile-YAML-v1.0-csprd01.html) Simple YAML 1.0 reference implementation that includes a CLI and orchestration/execution engine.  With it, TOSCA YAML service templates can be parsed and validated, instantiated, and have workflows run against them.  Like [Cloudify](http://cloudify.co), the orchestration engine is extensible via plugins.  This post is about the implementation and features of one such plugin which has a similar counterpart in Cloudify, the [ARIA Service Proxy Plugin](!!TBD!!).
+
