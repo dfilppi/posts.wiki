@@ -17,3 +17,13 @@ The service proxy needs to identify a target service, gather the outputs from th
 
 ### Detailed Comments
 #### Output Names
+The `outputs` list defines the outputs that will be copied to the `service_outputs` attribute when available.  If no timeout is defined, a fatal exception will be thrown if all listed outputs are not available.  A defined timeout will wait for all to be available before throwing the exception.
+#### Wait Configuration
+Wait configuration includes the following subconfiguration options:
+* `wait_for_service` - a boolean that determines, in coordination with the `wait_time` property, whether to retry fetching outputs.  It will cause retries if either the service itself is not available or the desired outputs are not available.
+* `wait_time` - the number of seconds to wait.  Ignored if `wait_for_service` is false.
+* `wait_expression` - if defined, and the service and outputs are available, the `wait_expression` serves as a final barrier to copying the outputs.  `wait_expression` is a string value that is a Python boolean expression.  The expression can use Python built-ins and reference requested outputs.  For example, if a target service exposes a boolean output called `available`, a wait_expression can be as simple as `available`.  On the other hand, something more complex like `output1 > output2 and len(output3) < 5` is possible.  It should be noted that outputs that have names that collide with the Python namespace will make this feature unusable.
+
+## Areas For Improvement
+* True proxy capability
+## Conclusion
