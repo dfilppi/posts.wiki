@@ -10,7 +10,7 @@ The Apache [ARIA](http://ariatosca.incubator.apache.org/) project, is an [OASIS 
 ## Features
 The service proxy needs to identify a target service, gather the outputs from the service, and expose them for use by the enclosing service.  Since a service's existence doesn't mean it is realized (or *installed*), the proxy needs to be able to detect the status of the target service.  Also, since the target service is completely independent, and outputs are dynamic, the proxy needs to be flexible regarding gathering of the service outputs.  Given these requirements, the service proxy plugin provides following features:
 * A `service_name` property to identify the target service.  This is the name of the service given when instantiated.
-* A property defining a list of output names, to constrain what is retrieved from the target service.
+* A property defining a list of output names, to constrain what is retrieved from the target service.  If not defined, the service existence equates to success.
 * A `wait_config` complex property, that defines whether to wait, what to wait for, and how long to wait for the service and/or outputs to become available.
 * A `last_updated` attribute, which indicates the time the outputs were retrieved.
 * A `service_outputs` attribute, which contains the list of retrieved outputs.
@@ -43,6 +43,15 @@ node_types:
           implementation: aria-service-proxy-plugin > aria_service_proxy.tasks.proxy_connect
 ```
 
+This shows that there is only a single lifecycle method in the `ServiceProxy` type that is implemented.  There is no need for a symmetrical `delete` implementation, because there is no "connection" to unwind; just a copy done during instantiation.  The implementation of `proxy_connect` uses the ARIA Python API to discover the target service and gather the outputs.  Note the rather exotic (by Cloudify standards) implementation definition.  This is a syntax required by the Cloudify ARIA extension to reference Cloudify plugin code.
+
+The implementation of the features is straightforward.  Retries are accomplished in the usual Cloudify manner: by calling for a retry on the Cloudify context object, which also track the retry number.  No state is maintained between retries; the complete discovery and output copying process is repeated to capture any changes.  
+
 ## Areas For Improvement
-* True proxy capability
+* Use an existing substition mapping definition.  Rather than define the list of desired outputs, use the TOCSA `substitution mapping` concept at the service level.  Since substitution mapping is meant for defining an interface to a service, extending it to be available as a runtime export is an good next step.  This would require a TOSCA extension.
+* Proxy workflows.  The proxy could expose public workflows on the target service to participate in day 2 operation orchestrations.
+* Sync updates - Outputs in TOSCA are dynamic, yet the plugin makes a copy at instantiation.  The proxy could define an update operation to update it's state.  This is somewhat useless unless there is a mechanism for reacting to changes (see *Aync updates* below).
+* Async updates - Outputs in TOSCA are dynamic, yet the plugin makes a copy at instantiation.  Ideally, dependent nodes would receive events notifying them of changes in the target service status.  This would require some architecture changes on the orchestrator side at a minimum.  
+* True proxy capability - Ideally, a copy of target system properties would never be made, but rather proxying would occur at the attribute level.  This would require orchestrator modification, which currently maps node attributes directly into database tables.  If an attribute access could trigger plugin code, rather than be simple scalar values, the proxying would occur in lazy fashion upon request.
+
 ## Conclusion
