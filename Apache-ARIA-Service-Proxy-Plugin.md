@@ -10,7 +10,7 @@ The Apache [ARIA](http://ariatosca.incubator.apache.org/) project, is an [OASIS 
 ## Features
 The service proxy needs to identify a target service, gather the outputs from the service, and expose them for use by the enclosing service.  Since a service's existence doesn't mean it is realized (or *installed*), the proxy needs to be able to detect the status of the target service.  Also, since the target service is completely independent, and outputs are dynamic, the proxy needs to be flexible regarding gathering of the service outputs.  Given these requirements, the service proxy plugin provides following features:
 * A `service_name` property to identify the target service.  This is the name of the service given when instantiated.
-* A property defining a list of output names, to constrain what is retrieved from the target service.  If not defined, the service existence equates to success.
+* An `outputs` property defining a list of output names, to constrain what is retrieved from the target service.  If not defined, the service existence equates to success.
 * A `wait_config` complex property, that defines whether to wait, what to wait for, and how long to wait for the service and/or outputs to become available.
 * A `last_updated` attribute, which indicates the time the outputs were retrieved.
 * A `service_outputs` attribute, which contains the list of retrieved outputs.
