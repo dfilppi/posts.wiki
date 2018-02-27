@@ -33,4 +33,5 @@ To implement this architecture for Cloudify, the service broker must be implemen
 
 ## Implementation Considerations
 
-As part
+Part of the intent of this blog series is not just to talk about cool stuff, but to apply it in a real world use case.  To implement a service broker for Cloudify, we need to address the "impedance mismatch" between the the broker API and the Cloudify API.  Ultimately, this means addressing the different idea that each of these system has of what a "service provider" is.  To the Open Service Broker API, the service provider is a marketplace with certain semantics.  Cloudify, on the other hand, is a service orchestrator that addresses automation but is not a marketplace.  While Cloudify could certainly be used as an orchestration backend to a full featured SaaS billing and usage tracking system, for simplicity's sake we'll limit the project to simply providing service instantiation and binding to Kubernetes hosted apps.  Such an use case still has value for Kubernetes application developers that want to consume external services natively, and Cloudify can still provide auto healing, scaling, and multi-cloud goodness to those external services.
+
