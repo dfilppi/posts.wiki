@@ -1,12 +1,4 @@
-Outline:
-* Intro: first of a series of explorations into integrating Kubernetes with external systems.
-* Containers why: Why does Google love containers.  Slice of OS rather than virtual OS; another refinement of time slicing
-* Containers at scale: the need for orchestration.  Enter Kubernetes
-* Kubernetes "extension points" (provider, even scheduler, service broker, external apis )
-* Review of Cloudify provider.
-* Service broker project.
 
-------------------------
 Kubernetes is famously known for having an opinionated architecture; most notably container orientation, networking idioms, and declarative orchestration.  As Kubernetes development has progressed, an increasing number of features have been added to accommodate and integrate with the very unopinionated (or at least diversely opinionated) world that surrounds it. 
 
 Back in late 2015 when I wrote the initial Cloudify to Kubernetes 1.0 integration for Cloudify, Kubernetes was narrowly focused on container orchestration.  In those days, efforts were devoted to instantiating and operating Kubernetes, in other words, orchestration "from the outside in".  These pursuits are still valid, and Cloudify continues to refine related features.  However much has changed.  While container orchestration of course remains the primary focus, many integration/extension related features have been added that greatly expand the possibilities for automation.  I'm focusing on extensions that facilitate the consumption and coordination of services external to Kubernetes from the inside out.  This is the first of a series of blog posts that explore a few of the more promising integration pathways from the Cloudify perspective.
@@ -32,3 +24,5 @@ spec:
   # which may be used by the service broker.
   #####
 ```
+
+The `clusterServiceClassExternalName` and `clusterServicePlanExternalName` are provided to Kubernetes via the broker API, and accessed by an operator via a `kubectl` command.
