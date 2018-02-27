@@ -27,4 +27,4 @@ spec:
 
 The `clusterServiceClassExternalName` and `clusterServicePlanExternalName` are provided to Kubernetes via the broker API, and accessed by an operator via a `kubectl` command.  Architecturally, the picture is as follows:
 
-<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker1/sbarch.png" align="center"/>
+<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker1/sbarch.png" width="120px" align="center"/>
