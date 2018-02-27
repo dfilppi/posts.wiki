@@ -15,4 +15,20 @@ Back in late 2015 when I wrote the initial Cloudify to Kubernetes 1.0 integratio
 
 An intriguing extension, and one that is a natural for Cloudify, is the [service catalog](https://kubernetes.io/docs/concepts/service-catalog/).  The service catalog extension provides access from applications running in Kubernetes to arbitrary external services, via a "service broker".  A service broker is a service that could be running in or out of Kubernetes that provides a REST API Kubernetes as defined in the [Open Service Broker API](https://github.com/openservicebrokerapi/servicebroker/blob/v2.13/spec.md).
 
-The Open Service Broker API defines a generic mean of exposing a service catalog or marketplace to Kubernetes.  The service catalog concept as defined by the API supports describing service capabilities, bindings, and service variations called "plans".  Plans define a particular service configuration and an optional related cost.  
+The Open Service Broker API defines a generic mean of exposing a service catalog or marketplace to Kubernetes.  The service catalog concept as defined by the API supports describing service capabilities, bindings, and service variations called "plans".  Plans define a particular service configuration and an optional related cost.  Once Kubernetes is linked to the broker, services can be requested via the `ServiceInstance` kind.
+
+```yaml
+apiVersion: servicecatalog.k8s.io/v1beta1
+kind: ServiceInstance
+metadata:
+  name: cloud-queue-instance
+  namespace: cloud-apps
+spec:
+  # References one of the previously returned services
+  clusterServiceClassExternalName: cloud-provider-service
+  clusterServicePlanExternalName: service-plan-name
+  #####
+  # Additional parameters can be added here,
+  # which may be used by the service broker.
+  #####
+```
