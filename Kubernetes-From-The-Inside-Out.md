@@ -28,3 +28,9 @@ spec:
 The `clusterServiceClassExternalName` and `clusterServicePlanExternalName` are provided to Kubernetes via the broker API, and accessed by an operator via a `kubectl` command.  Architecturally, the picture is as follows:
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker1/sbarch.png" width="180px" align="center"/>
+
+To implement this architecture for Cloudify, the service broker must be implemented with the proscribed Open Service Broker northbound interface, ultimately mapping to the Cloudify REST API on the south.  
+
+## Implementation Considerations
+
+As part
