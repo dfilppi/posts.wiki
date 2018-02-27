@@ -35,3 +35,15 @@ To implement this architecture for Cloudify, the service broker must be implemen
 
 Part of the intent of this blog series is not just to talk about cool stuff, but to apply it in a real world use case.  To implement a service broker for Cloudify, we need to address the "impedance mismatch" between the the broker API and the Cloudify API.  Ultimately, this means addressing the different idea that each of these system has of what a "service provider" is.  To the Open Service Broker API, the service provider is a marketplace with certain semantics.  Cloudify, on the other hand, is a service orchestrator that addresses automation but is not a marketplace.  While Cloudify could certainly be used as an orchestration backend to a full featured SaaS billing and usage tracking system, for simplicity's sake we'll limit the project to simply providing service instantiation and binding to Kubernetes hosted apps.  Such an use case still has value for Kubernetes application developers that want to consume external services natively, and Cloudify can still provide auto healing, scaling, and multi-cloud goodness to those external services.
 
+### Broker State
+
+Abandoning marketplace/commerce related features in the implementation does not completely close the impedance mismatch discussed earlier.  Services/blueprints in Cloudify are stored with less metadata than the broker API requires/desires for example tags, permissions, and specific binding information.  Since this is an exercise that doesn't involve modifying the Cloudify architecture or database, we'll need some local broker state to associate the additional info with that provided by Cloudify.
+
+### Broker Design/Implementation
+
+We'll write the broker in Python 2.7, which fits with Cloudify's implementation.  Ultimately, it could make sense to deploy the broker as a microservice in Kubernetes, but to reduce ceremony during this effort it will be a Python module.  The broker service catalog will be built from REST API's to an associated Cloudify server, and adorned with supplementary metadata via a CLI utility (for simplicity's sake).  
+
+## Conclusion
+
+Recent innovations in Kubernetes have opened to the door for some interesting integrations with services beyond the cluster boundary.  The `Service Catalog` extension is a natural fit for Cloudify, and provides the ability to for Kubernetes resident apps to consume external services in a native way.  Stay tuned for the next episode, where I'll describe the ins and outs of the initial implementation along with code.
+
