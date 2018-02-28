@@ -5,7 +5,7 @@ Back in late 2015 when I wrote the initial Cloudify to Kubernetes 1.0 integratio
 
 ## Introduction To The Service Catalog
 
-An intriguing extension, and one that is a natural for Cloudify, is the [service catalog](https://kubernetes.io/docs/concepts/service-catalog/).  The service catalog extension provides access from applications running in Kubernetes to arbitrary external services, via a "service broker".  A service broker is a service that could be running in or out of Kubernetes that provides a REST API Kubernetes as defined in the [Open Service Broker API](https://github.com/openservicebrokerapi/servicebroker/blob/v2.13/spec.md).
+An intriguing extension, and one that is a natural for Cloudify, is the [service catalog](https://kubernetes.io/docs/concepts/service-catalog/).  The service catalog extension provides access from applications running in Kubernetes to arbitrary external services, via a "service broker".  A service broker is a service that could be running in or out of Kubernetes that provides a REST API to Kubernetes as defined in the [Open Service Broker API](https://github.com/openservicebrokerapi/servicebroker/blob/v2.13/spec.md).
 
 The Open Service Broker API defines a generic mean of exposing a service catalog or marketplace to Kubernetes.  The service catalog concept as defined by the API supports describing service capabilities, bindings, and service variations called "plans".  Plans define a particular service configuration and an optional related cost.  Once Kubernetes is linked to the broker, services can be requested via the `ServiceInstance` kind.
 
@@ -33,7 +33,7 @@ To implement this architecture for Cloudify, the service broker must be implemen
 
 ## Implementation Considerations
 
-Part of the intent of this blog series is not just to talk about cool stuff, but to apply it in a real world use case.  To implement a service broker for Cloudify, we need to address the "impedance mismatch" between the the broker API and the Cloudify API.  Ultimately, this means addressing the different idea that each of these system has of what a "service provider" is.  To the Open Service Broker API, the service provider is a marketplace with certain semantics.  Cloudify, on the other hand, is a service orchestrator that addresses automation but is not a marketplace.  While Cloudify could certainly be used as an orchestration backend to a full featured SaaS billing and usage tracking system, for simplicity's sake we'll limit the project to simply providing service instantiation and binding to Kubernetes hosted apps.  Such an use case still has value for Kubernetes application developers that want to consume external services natively, and Cloudify can still provide auto healing, scaling, and multi-cloud goodness to those external services.
+Part of the intent of this blog series is not just to talk about cool stuff, but to apply it in a real world use case.  To implement a service broker for Cloudify, we need to address the "impedance mismatch" between the the broker API and the Cloudify API.  Ultimately, this means addressing the different ideas that each of these system has of what a "service provider" is.  To the Open Service Broker API, the service provider is a marketplace with certain semantics.  Cloudify, on the other hand, is a service orchestrator that addresses automation but is not a marketplace.  While Cloudify could certainly be used as an orchestration backend to a full featured SaaS billing and usage tracking system, for simplicity's sake we'll limit the project to simply providing service instantiation and binding to Kubernetes hosted apps.  Such a use case still has value for Kubernetes application developers that want to consume external services natively, and Cloudify can still provide auto healing, scaling, and multi-cloud goodness to those external services.
 
 ### Broker State
 
@@ -41,7 +41,7 @@ Abandoning marketplace/commerce related features in the implementation does not 
 
 ### Broker Design/Implementation
 
-We'll write the broker in Python 2.7, which fits with Cloudify's implementation.  Ultimately, it could make sense to deploy the broker as a microservice in Kubernetes, but to reduce ceremony during this effort it will be a Python module.  The broker service catalog will be built from REST API's to an associated Cloudify server, and adorned with supplementary metadata via a CLI utility (for simplicity's sake).  
+We'll write the broker in Python 2.7, which fits with Cloudify's implementation.  Ultimately, it could make sense to deploy the broker as a microservice in Kubernetes, but to reduce ceremony during this effort it will be a Python module.  The broker service catalog will be built from REST interactions with an associated Cloudify server, and adorned with supplementary metadata via a CLI utility (for simplicity's sake).  Likewise, service instantiations will be delegated to the backing Cloudify server.
 
 ## Conclusion
 
