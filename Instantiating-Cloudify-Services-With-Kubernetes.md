@@ -117,6 +117,21 @@ At this point the service is up and running in Cloudify.  I haven't gotten to _b
 
 ## Some Details
 
-### Design
+### Architecture
 
-Even though this is basically just a demo, I wanted reasonable performance.  That means not having the K8S service broker REST API coupled to the service broker to Cloudify REST calls.  Also recall that service/blueprint metadata in Cloudify does not match up with what a service broker must provide.  This means I need another data store that contains information from Cloudify, plus information that the service broker needs.  I opted for [Sqlite](https://www.sqlite.org/index.html) via the [SQL Alchemy](https://www.sqlalchemy.org/) library.
+Even though this is basically just a demo, I wanted reasonable performance.  That means not having the K8S service broker REST API coupled to the service broker to Cloudify REST calls.  Also recall that service/blueprint metadata in Cloudify does not match up with what a service broker must provide.  This means I need another data store that contains information from Cloudify, plus information that the service broker needs.  I opted for [Sqlite](https://www.sqlite.org/index.html) via the [SQL Alchemy](https://www.sqlalchemy.org/) library.  Another basic requirement is to provide a REST API to K8S, and so I used [Flask](http://flask.pocoo.org/).  To decouple Cloudify from K8S, I spawn a background thread that syncs Cloudify with my local database, and serve read requests from the Sqlite database.
+
+<insert image of architecture>
+
+There are 3 source files
+* `db.py` - A class that represents the database
+* `cfysync.py` - The thread that sync a Cloudify server with the database
+* `sbroker.py` - The REST API and main driver
+
+### REST Server
+
+At this point, the REST server only implements 3 REST endpoints
+* /v2/catalog - GET here delivers the service catalog to K8S
+* /v2/service_instances/<instance_id> - PUT here requests an instance creation
+* /v2/service_instances/<instance_id>/last_operation - GET here is how K8S checks instance status
+
