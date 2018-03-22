@@ -73,3 +73,44 @@ spec:
 This file indicates I want a service instance called `nodecellar-instance` that is based on the `nodecellar` service from the catalog listing.  Note that even not depicted here, it is possible have a section that describes parameters to pass to the blueprint on the Cloudify side.  To instantiate the service, you just run `kubectl create -f nodecellar.yaml`, and Kubernetes instructs the service broker to create the instance.  This results in the broker activating the Cloudify REST API and calling `create deployment` and `start execution`.  This is an asynchronous call, and the broker returns a success indicator that the process of service creation has started.  Then K8S polls a REST endpoint periodically until the broker indicates success or failure.  Since the Cloudify server has no way to distinguish separate service instances (deployments in Cloudfy-speak), the broker creates a deployment name that is a UUID, and associates it with the execution and blueprint in it's local database.  On the Cloudify side, it looks like this:
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/k8s-cat2/deployment.png" width="720px" align="center"/>
+
+Note the UUID deployment name.  While this is coming up, K8S is pinging the broker to check if it's done.  When it's running, we can fetch the status of the instance with `kubectl get serviceinstances -n test-ns nodecellar-instance -o yaml`, yielding:
+
+```yaml
+apiVersion: servicecatalog.k8s.io/v1beta1
+kind: ServiceInstance
+metadata:
+  creationTimestamp: 2018-03-22T22:36:18Z
+  finalizers:
+  - kubernetes-incubator/service-catalog
+  generation: 1
+  name: nodecellar-instance12
+  namespace: test-ns
+  resourceVersion: "1707"
+  selfLink: /apis/servicecatalog.k8s.io/v1beta1/namespaces/test-ns/serviceinstances/nodecellar-instance12
+  uid: 6febf2ce-2e21-11e8-936d-2ea0451a3d4c
+spec:
+  clusterServiceClassExternalName: nodecellar
+  clusterServiceClassRef:
+    name: "3"
+  clusterServicePlanExternalName: default
+  clusterServicePlanRef:
+    name: "3"
+  externalID: 5c9ee825-bee8-4fd0-93b1-b6dfecf6dfee
+  updateRequests: 0
+status:
+  asyncOpInProgress: false
+  conditions:
+  - lastTransitionTime: 2018-03-22T22:40:46Z
+    message: The instance was provisioned successfully
+    reason: ProvisionedSuccessfully
+    status: "True"
+    type: Ready
+  deprovisionStatus: Required
+  externalProperties:
+    clusterServicePlanExternalID: "3"
+    clusterServicePlanExternalName: default
+  orphanMitigationInProgress: false
+  reconciledGeneration: 1
+```
+
