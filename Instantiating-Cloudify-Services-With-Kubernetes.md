@@ -1,0 +1,20 @@
+This post is a continuation of my previous [post](https://cloudify.co/2018/03/07/kubernetes-from-the-inside-out/) about integrating Cloudify via the Kubernetes service broker extension. That post laid out a plan to essentially proxy Cloudify blueprints from Kubernetes using the service brokerage mechanism.  Some progress has been made since that time, and while not a complete implementation, the fundamental tasks of service catalog listing and service instantiation are working and worth a look.  I'll summarize the progress first, and dig into the details later for those interested.
+
+## System Configuration And Operation
+
+The first step in any service broker implementation is to provide the ability to list services (and plans) via REST API per the [Open Service Broker API Spec](https://github.com/openservicebrokerapi/servicebroker/blob/master/spec.md).  This request to list services returns data from a configured Cloudify server.  I used Cloudify 4.2 for this effort.  In order to provide reasonable performance I do not proxy directly to Cloudify REST API calls, but instead access a small local database.  Details later.  In any case, when Kubernetes comes calling looking for a list of services, the contents of this local database are returned.  
+
+<image depicting list flow>
+
+On the Kubernetes side, the first step is the creation of a service broker resource.  The one I made looks like this:
+
+```yaml
+apiVersion: servicecatalog.k8s.io/v1beta1
+kind: ClusterServiceBroker
+metadata:
+  name: cloudify-broker
+spec:
+  url: http://192.168.33.10:5000
+```
+
+This associates the URL of my rest API with a service broker called `cloudify-broker`.  In Kubernetes, running `kubectl create -f broker.yaml` is sufficient to hook up the broker.  I can see what K8S thinks of it by running `kubectl get clusterservicebrokers cloudify-broker -o yaml`
