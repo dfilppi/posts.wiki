@@ -46,3 +46,27 @@ status:
   lastCatalogRetrievalTime: 2018-03-22T21:54:21Z
   reconciledGeneration: 1
 ```
+
+Now Kubernetes has the list of blueprints on my targeted server.  I can see what's available on Kubernetes by running `kubectl get clusterserviceclasses -o=custom-columns=NAME:.metadata.name,EXTERNAL\ NAME:.spec.externalName` and I get:
+
+```yaml
+NAME      EXTERNAL NAME
+1         drupal
+2         mariadb
+3         nodecellar
+```
+
+I use simple integers for service ids because it makes less of a mess for this exercise, and in my little broker, even the lowly integer will be unique without resorting to UUIDs.  Now that I have my list of services, I'd like to instantiate one.   If you recall, one of the concepts in the broker API is one of 'plans'.  Plans represent fixed configurations of services, or perhaps classes of services.  I ignore plans for now and just provide a default one.
+
+To trigger a service instantiation on K8S, a service resource is created.  I described mine in a file with these contents:
+
+```yaml
+apiVersion: servicecatalog.k8s.io/v1beta1
+kind: ServiceInstance
+metadata:
+  name: nodecellar-instance11
+  namespace: test-ns
+spec:
+  clusterServiceClassExternalName: nodecellar
+  clusterServicePlanExternalName: default
+```
