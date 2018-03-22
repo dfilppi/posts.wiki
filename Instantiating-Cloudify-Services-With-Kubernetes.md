@@ -17,4 +17,32 @@ spec:
   url: http://192.168.33.10:5000
 ```
 
-This associates the URL of my rest API with a service broker called `cloudify-broker`.  In Kubernetes, running `kubectl create -f broker.yaml` is sufficient to hook up the broker.  I can see what K8S thinks of it by running `kubectl get clusterservicebrokers cloudify-broker -o yaml`
+This associates the URL of my rest API with a service broker called `cloudify-broker`.  In Kubernetes, running `kubectl create -f broker.yaml` is sufficient to hook up the broker.  I can see what K8S thinks of it by running `kubectl get clusterservicebrokers cloudify-broker -o yaml`.  The output looks like this:
+
+```yaml
+apiVersion: servicecatalog.k8s.io/v1beta1
+kind: ClusterServiceBroker
+metadata:
+  creationTimestamp: 2018-03-22T14:48:22Z
+  finalizers:
+  - kubernetes-incubator/service-catalog
+  generation: 1
+  name: cloudify-broker
+  resourceVersion: "1609"
+  selfLink: /apis/servicecatalog.k8s.io/v1beta1/clusterservicebrokers/cloudify-broker
+  uid: 11ae3bc6-2de0-11e8-936d-2ea0451a3d4c
+spec:
+  relistBehavior: Duration
+  relistDuration: 15m0s
+  relistRequests: 0
+  url: http://192.168.33.10:5000
+status:
+  conditions:
+  - lastTransitionTime: 2018-03-22T21:54:21Z
+    message: Successfully fetched catalog entries from broker.
+    reason: FetchedCatalog
+    status: "True"
+    type: Ready
+  lastCatalogRetrievalTime: 2018-03-22T21:54:21Z
+  reconciledGeneration: 1
+```
