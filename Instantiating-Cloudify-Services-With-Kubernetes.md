@@ -131,7 +131,7 @@ There are 3 source files
 ### REST Server
 
 At this point, the REST server only implements 3 REST endpoints
-* /v2/catalog - GET here delivers the service catalog to K8S
-* /v2/service_instances/<instance_id> - PUT here requests an instance creation
-* /v2/service_instances/<instance_id>/last_operation - GET here is how K8S checks instance status
+* `/v2/catalog` - GET here delivers the service catalog to K8S
+* `/v2/service_instances/<instance_id>` - PUT here requests an instance creation
+* `/v2/service_instances/<instance_id>/last_operation` - GET here is how K8S checks instance status
 
