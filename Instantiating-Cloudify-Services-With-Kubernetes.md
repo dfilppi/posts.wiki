@@ -64,9 +64,10 @@ To trigger a service instantiation on K8S, a service resource is created.  I des
 apiVersion: servicecatalog.k8s.io/v1beta1
 kind: ServiceInstance
 metadata:
-  name: nodecellar-instance11
+  name: nodecellar-instance
   namespace: test-ns
 spec:
   clusterServiceClassExternalName: nodecellar
   clusterServicePlanExternalName: default
 ```
+This file indicates I want a service instance called `nodecellar-instance` that is based on the `nodecellar` service from the catalog listing.  Note that even not depicted here, it is possible have a section that describes parameters to pass to the blueprint on the Cloudify side.  To instantiate the service, you just run `kubectl create -f nodecellar.yaml`, and Kubernetes instructs the service broker to create the instance.  This results in the broker activating the Cloudify REST API and calling `create deployment` and `start execution`.  This is an asynchronous call, and the broker returns a success indicator that the process of service creation has started.  Then K8S polls a REST endpoint periodically until the broker indicates success or failure.  Since the Cloudify server has no way to distinguish separate service instances (deployments in Cloudfy-speak), the broker creates a deployment name that is a UUID, and associates it with the execution and blueprint in it's local database.
