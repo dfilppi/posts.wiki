@@ -2,11 +2,7 @@ This post is a continuation of my previous [post](https://cloudify.co/2018/03/07
 
 ## System Configuration And Operation
 
-The first step in any service broker implementation is to provide the ability to list services (and plans) via REST API per the [Open Service Broker API Spec](https://github.com/openservicebrokerapi/servicebroker/blob/master/spec.md).  This request to list services returns data from a configured Cloudify server.  I used Cloudify 4.2 for this effort.  In order to provide reasonable performance I do not proxy directly to Cloudify REST API calls, but instead access a small local database.  Details later.  In any case, when Kubernetes comes calling looking for a list of services, the contents of this local database are returned.  
-
-<image depicting list flow>
-
-On the Kubernetes side, the first step is the creation of a service broker resource.  The one I made looks like this:
+The first step in any service broker implementation is to provide the ability to list services (and plans) via REST API per the [Open Service Broker API Spec](https://github.com/openservicebrokerapi/servicebroker/blob/master/spec.md).  This request to list services returns data from a configured Cloudify server.  I used Cloudify 4.2 for this effort.  In order to provide reasonable performance I do not proxy directly to Cloudify REST API calls, but instead access a small local database.  Details later.  In any case, when Kubernetes comes calling looking for a list of services, the contents of this local database are returned.  On the Kubernetes side, the first step is the creation of a service broker resource.  The one I made looks like this:
 
 ```yaml
 apiVersion: servicecatalog.k8s.io/v1beta1
