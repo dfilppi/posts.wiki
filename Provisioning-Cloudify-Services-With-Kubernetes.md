@@ -126,7 +126,7 @@ Even though this is not intended for production, I wanted reasonable performance
 There are 3 source files
 * `db.py` - A class that represents the database
 * `cfysync.py` - The thread that sync a Cloudify server with the database
-* `sbroker.py` - The REST API and main driver
+* `sbroker.py` - The REST server and main driver
 
 ### REST Server
 
@@ -140,6 +140,10 @@ At this point, the REST server only implements 3 REST endpoints
 
 There is a bit of a dance between the Cloudify sync thread and the polling of Kubernetes.  The sync thread examines all executions running on Cloudify and updates their status (e.g. `started`, `terminated`, `failed` etc..), while the polling thread from K8S runs queries on the database and returns the results.  Visually:
 
-<sequence diagram of 
+<sequence diagram of provision>
+
+### Operation
+
+If you want to attempt setting this up yourself, you can grab the latest code on Github: https://github.com/dfilppi/service-broker
 
 
