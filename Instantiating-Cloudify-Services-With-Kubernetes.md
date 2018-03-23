@@ -121,7 +121,7 @@ At this point the service is up and running in Cloudify.  I haven't gotten to _b
 
 Even though this is not intended for production, I wanted reasonable performance.  That means not having the K8S service broker REST API coupled to the service broker to Cloudify REST calls.  Also recall that service/blueprint metadata in Cloudify does not match up with what a service broker must provide.  This means I need another data store that contains information from Cloudify, plus information that the service broker needs.  I opted for [Sqlite](https://www.sqlite.org/index.html) via the [SQL Alchemy](https://www.sqlalchemy.org/) library.  Another basic requirement is to provide a REST API to K8S, and so I used [Flask](http://flask.pocoo.org/).  To decouple Cloudify from K8S, I spawn a background thread that syncs Cloudify with my local database, and serve read requests from the Sqlite database.
 
-<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker2/broker-arch.png" width="720px" align="center"/>
+<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker2/broker-arch.png" width="480px" align="center"/>
 
 There are 3 source files
 * `db.py` - A class that represents the database
