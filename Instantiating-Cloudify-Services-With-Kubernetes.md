@@ -131,7 +131,13 @@ There are 3 source files
 ### REST Server
 
 At this point, the REST server only implements 3 REST endpoints
-* `/v2/catalog` - GET here delivers the service catalog to K8S
-* `/v2/service_instances/<instance_id>` - PUT here requests an instance creation
-* `/v2/service_instances/<instance_id>/last_operation` - GET here is how K8S checks instance status
+* `/v2/catalog` - GET delivers the service catalog to K8S
+* * This path is called when the service broker resource is created.  The URL is also called periodically by the broker controller to get updates, or recover from broker communication failures.
+* `/v2/service_instances/<instance_id>` - PUT requests an instance creation
+* * This path is called when a service instance resource is created in Kubernetes.  The resource config uses the service name from the results of the `/v2/catalog` call.
+* `/v2/service_instances/<instance_id>/last_operation` - GET is how K8S checks instance status
+* * This path is called by Kubernetes while waiting for the completion of service instantiation.  Note that this is an optional operational mode for service brokers.  The service creation call receives a URL parameter that indicates whether the broker controller supports asynchronous operation.  The `cloudify-broker` mandates this parameter and will return the specified error code `422` if async isn't supported.
+
+
+
 
