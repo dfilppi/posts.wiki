@@ -72,7 +72,7 @@ spec:
 ```
 This file indicates I want a service instance called `nodecellar-instance` that is based on the `nodecellar` service from the catalog listing.  Note that even not depicted here, it is possible have a section that describes parameters to pass to the blueprint on the Cloudify side.  To instantiate the service, you just run `kubectl create -f nodecellar.yaml`, and Kubernetes instructs the service broker to create the instance.  This results in the broker activating the Cloudify REST API and calling `create deployment` and `start execution`.  This is an asynchronous call, and the broker returns a success indicator that the process of service creation has started.  Then K8S polls a REST endpoint periodically until the broker indicates success or failure.  Since the Cloudify server has no way to distinguish separate service instances (deployments in Cloudfy-speak), the broker creates a deployment name that is a UUID, and associates it with the execution and blueprint in it's local database.  On the Cloudify side, it looks like this:
 
-<img src="https://github.com/dfilppi/posts/blob/master/images/k8s-cat2/deployment.png" width="720px" align="center"/>
+<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker2/deployment.png" width="720px" align="center"/>
 
 Note the UUID deployment name.  While this is coming up, K8S is pinging the broker to check if it's done.  When it's running, we can fetch the status of the instance with `kubectl get serviceinstances -n test-ns nodecellar-instance -o yaml`, yielding:
 
@@ -119,9 +119,9 @@ At this point the service is up and running in Cloudify.  I haven't gotten to _b
 
 ### Architecture
 
-Even though this is basically just a demo, I wanted reasonable performance.  That means not having the K8S service broker REST API coupled to the service broker to Cloudify REST calls.  Also recall that service/blueprint metadata in Cloudify does not match up with what a service broker must provide.  This means I need another data store that contains information from Cloudify, plus information that the service broker needs.  I opted for [Sqlite](https://www.sqlite.org/index.html) via the [SQL Alchemy](https://www.sqlalchemy.org/) library.  Another basic requirement is to provide a REST API to K8S, and so I used [Flask](http://flask.pocoo.org/).  To decouple Cloudify from K8S, I spawn a background thread that syncs Cloudify with my local database, and serve read requests from the Sqlite database.
+Even though this is not intended for production, I wanted reasonable performance.  That means not having the K8S service broker REST API coupled to the service broker to Cloudify REST calls.  Also recall that service/blueprint metadata in Cloudify does not match up with what a service broker must provide.  This means I need another data store that contains information from Cloudify, plus information that the service broker needs.  I opted for [Sqlite](https://www.sqlite.org/index.html) via the [SQL Alchemy](https://www.sqlalchemy.org/) library.  Another basic requirement is to provide a REST API to K8S, and so I used [Flask](http://flask.pocoo.org/).  To decouple Cloudify from K8S, I spawn a background thread that syncs Cloudify with my local database, and serve read requests from the Sqlite database.
 
-<insert image of architecture>
+<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker2/broker-arch.png" width="720px" align="center"/>
 
 There are 3 source files
 * `db.py` - A class that represents the database
