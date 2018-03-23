@@ -1,4 +1,4 @@
-This post is a continuation of my previous [post](https://cloudify.co/2018/03/07/kubernetes-from-the-inside-out/) about integrating Cloudify via the Kubernetes service broker extension. That post laid out a plan to essentially proxy Cloudify blueprints from Kubernetes using the service brokerage mechanism.  Some progress has been made since that time, and while not a complete implementation, the fundamental tasks of service catalog listing and service instantiation are working and worth a look.  I'll summarize the progress first, and dig into the details later for those interested.
+This post is a continuation of my previous [post](https://cloudify.co/2018/03/07/kubernetes-from-the-inside-out/) about integrating Cloudify via the Kubernetes service broker extension. That post laid out a plan to essentially proxy Cloudify blueprints from Kubernetes using the service brokerage mechanism.  Some progress has been made since that time, and while not a complete implementation, the fundamental tasks of service catalog listing and service provisioning are working and worth a look.  I'll summarize the progress first, and dig into the details later for those interested.
 
 ## System Configuration And Operation
 
@@ -56,9 +56,9 @@ NAME      EXTERNAL NAME
 3         nodecellar
 ```
 
-I use simple integers for service ids because it makes less of a mess for this exercise, and in my little broker, even the lowly integer will be unique without resorting to UUIDs.  Now that I have my list of services, I'd like to instantiate one.   If you recall, one of the concepts in the broker API is one of 'plans'.  Plans represent fixed configurations of services, or perhaps classes of services.  I ignore plans for now and just provide a default one.
+I use simple integers for service ids because it makes less of a mess for this exercise, and in my little broker, even the lowly integer will be unique without resorting to UUIDs.  Now that I have my list of services, I'd like to provision one.   If you recall, one of the concepts in the broker API is one of 'plans'.  Plans represent fixed configurations of services, or perhaps classes of services.  I ignore plans for now and just provide a default one.
 
-To trigger a service instantiation on K8S, a service resource is created.  I described mine in a file with these contents:
+To trigger a service provisioning on K8S, a service resource is created.  I described mine in a file with these contents:
 
 ```yaml
 apiVersion: servicecatalog.k8s.io/v1beta1
@@ -70,7 +70,7 @@ spec:
   clusterServiceClassExternalName: nodecellar
   clusterServicePlanExternalName: default
 ```
-This file indicates I want a service instance called `nodecellar-instance` that is based on the `nodecellar` service from the catalog listing.  Note that even not depicted here, it is possible have a section that describes parameters to pass to the blueprint on the Cloudify side.  To instantiate the service, you just run `kubectl create -f nodecellar.yaml`, and Kubernetes instructs the service broker to create the instance.  This results in the broker activating the Cloudify REST API and calling `create deployment` and `start execution`.  This is an asynchronous call, and the broker returns a success indicator that the process of service creation has started.  Then K8S polls a REST endpoint periodically until the broker indicates success or failure.  Since the Cloudify server has no way to distinguish separate service instances (deployments in Cloudfy-speak), the broker creates a deployment name that is a UUID, and associates it with the execution and blueprint in it's local database.  On the Cloudify side, it looks like this:
+This file indicates I want a service instance called `nodecellar-instance` that is based on the `nodecellar` service from the catalog listing.  Note that even not depicted here, it is possible have a section that describes parameters to pass to the blueprint on the Cloudify side.  To provision the service, you just run `kubectl create -f nodecellar.yaml`, and Kubernetes instructs the service broker to create the instance.  This results in the broker activating the Cloudify REST API and calling `create deployment` and `start execution`.  This is an asynchronous call, and the broker returns a success indicator that the process of service creation has started.  Then K8S polls a REST endpoint periodically until the broker indicates success or failure.  Since the Cloudify server has no way to distinguish separate service instances (deployments in Cloudfy-speak), the broker creates a deployment name that is a UUID, and associates it with the execution and blueprint in it's local database.  On the Cloudify side, it looks like this:
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker2/deployment.png" width="720px" align="center"/>
 
@@ -132,12 +132,14 @@ There are 3 source files
 
 At this point, the REST server only implements 3 REST endpoints
 * `/v2/catalog` - GET delivers the service catalog to K8S
-* * This path is called when the service broker resource is created.  The URL is also called periodically by the broker controller to get updates, or recover from broker communication failures.
+  * This path is called when the service broker resource is created.  The URL is also called periodically by the broker controller to get updates, or recover from broker communication failures.
 * `/v2/service_instances/<instance_id>` - PUT requests an instance creation
-* * This path is called when a service instance resource is created in Kubernetes.  The resource config uses the service name from the results of the `/v2/catalog` call.
+  * This path is called when a service instance resource is created in Kubernetes.  The resource config uses the service name from the results of the `/v2/catalog` call.
 * `/v2/service_instances/<instance_id>/last_operation` - GET is how K8S checks instance status
-* * This path is called by Kubernetes while waiting for the completion of service instantiation.  Note that this is an optional operational mode for service brokers.  The service creation call receives a URL parameter that indicates whether the broker controller supports asynchronous operation.  The `cloudify-broker` mandates this parameter and will return the specified error code `422` if async isn't supported.
+  * This path is called by Kubernetes while waiting for the completion of service provisioning.  Note that this is an optional operational mode for service brokers.  The service creation call receives a URL parameter that indicates whether the broker controller supports asynchronous operation.  The `cloudify-broker` mandates this parameter and will return the specified error code `422` if async isn't supported.
 
+There is a bit of a dance between the Cloudify sync thread and the polling of Kubernetes.  The sync thread examines all executions running on Cloudify and updates their status (e.g. `started`, `terminated`, `failed` etc..), while the polling thread from K8S runs queries on the database and returns the results.  Visually:
 
+<sequence diagram of 
 
 
