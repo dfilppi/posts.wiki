@@ -144,6 +144,28 @@ There is a bit of a dance between the Cloudify sync thread and the polling of Ku
 
 ### Operation
 
-If you want to attempt setting this up yourself, you can grab the latest code on Github: https://github.com/dfilppi/service-broker
+If you want to attempt setting this up yourself, you can grab the latest code on Github: https://github.com/dfilppi/service-broker/tree/provisionable.  You'll need some dependencies:
+
+* Python 2.7
+* Cloudify REST API, `pip install cloudify`
+* Flask, `pip install flask`
+* SQL Alchemy, `pip install sqlalchemy`
+
+You'll need Kubernetes at least version 1.7.  I used 1.9 so I can't vouch for earlier versions.  My environment was Ubuntu Xenial on Virtualbox/Vagrant.  I used [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) to install a single node Kubernetes.  If you want to do this, just follow instructions to install the master, but you'll need to untaint the master so it can function as a node (`kubectl taint nodes --all node-role.kubernetes.io/master-`).
+
+You'll also need a Cloudify master.  I tested both on 4.2 and 4.3, available [here](http://docs.getcloudify.org/4.3.0/installation/prerequisites/).  My testing was on Openstack, but the cloud platform is irrelevant.  Once running, you'll need to install at least one blueprint to test with. Some instructions are available [here](http://docs.getcloudify.org/4.3.0/manager_webui/blueprints-page/) and [here](
+http://docs.getcloudify.org/4.3.0/cli/blueprints/).  
+
+Once you have Cloudify and Kubernetes up, you can start deploying services.  Start the broker with the command `python sbroker.py --host <cloudify manager ip/name> --user <cloudify user> --password <cloudify password>`.  If you've just installed the manager, you can use `admin` for both user and password.  The broker will start and begin listening on port 5000.  This is hardcoded for now, and you're Kubernetes deployment will have to be free to access it over the network.
+
+The broker logs to a file in the same directory called `sbroker.log`.  It can give you an idea of what is going on internally in the broker.  A database file, called `cfy.db` is also created.  It holds the sync database from the Cloudify manager.  You can use the `sqlite3` tool to look at it and run queries and see what is being stored.
+
+To see the broker in action, you'll need to introduce it to Kubernetes.  In the `resources` directory of the distro is a sample `broker.yaml` file.  Copy this to the K8S node, edit the URL, and run `kubectl create -f broker.yaml`.  Note that the URL address is from the perspective of Docker, not "localhost/127.0.0.x".  The `kubectl` command will output some information, and you can look at details to make sure all is well with `kubectl get clusterservicebrokers cloudify-broker -o yaml`.
+
+Now that the introduction of the broker to Kubernetes has been made, you can invoke a service.  For this you'll need another resource descriptor file.  In the `resources` directory of the distro is a sample service definition file that you can change for your use case.  The `external name` of the service must match the blueprint name in Cloudify.  Use `kubectl create -f service.yaml` to provision the service.  You can watch the Cloudify UI or the log file to see progress.  
+
+## Conclusion
+
+In this post I took the first step towards creating a usable Kubernetes service broker for Cloudify that includes catalog listing and provision from/to a live Cloudify manager.  Next time, we'll create a more useful service and actually bind and deprovision it.  The source code is available here: https://github.com/dfilppi/service-broker.  This is very much in flux, so if you want known working distro, use the `provisionable` tag.  As always, comments welcome.
 
 
