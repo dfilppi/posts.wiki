@@ -17,4 +17,6 @@ spec:
   secretName: mariadb-credentials
 ```
 
-The section of interest here is the `spec
+The section of interest here is the `spec` section.  There the service instance target for the binding is specified by `instanceRef/name`.  Also here is the `secretName` field.  `secretName` is an arbitrary secret where the service catalog controller will stuff the result coming back from the service broker.  Once the credentials are in the secret, it can be passed by [familiar methods](https://kubernetes.io/docs/concepts/configuration/secret/#using-secrets) to containers that have a need for them.  
+
+Now this process is indeed a simple handshake to the service broker, and a simplistic demonstration would probably just hard code a response to avoid to pain of what the rest of this post is about.  In the interests of a more useful exploring, I've gone a bit further, and developed a configurable method of binding that is at least a step towards a real world application.  To do this __real__ binding, I was going to need some help.  And for that help I turned to Hashicorp's [Vault](
