@@ -109,7 +109,15 @@ Finally, [3-setrole] creates the role entry in Vault.  Vault [roles](https://www
 
 Since the last post, a few additional command line arguments have been added:
 * `--binder` the binder to use.  The default (and only) is 'vault'
-* `--binder-creds` the credentials for connecting to the binder.  These will be binder specific.  In the case of the vault binder, the format is `token@url`.
+* `--binder-creds` the credentials for connecting to the binder.  These will be binder specific.  In the case of the vault binder, the format is `token@url`.  If using the example Vault blueprint, the token is just "root" and the url is of the form "http://<ip>:8200".
 
 Broker command line: `python sbroker.py --host <cloudify_manager_ip> --port <default 80> --tenant <cloudify tenant, default 'default_tenant'> --user <cloudify user> --password <cloudify password> --binder <default 'vault'> --binder-creds <vault creds (describe above)>`
+
+### Update the broker service config
+
+When the broker starts, it creates a SQLite file `cfy.db`.  The `blueprints` table in this file is synchronized asynchronously with the Cloudify blueprint catalog.  If all is well, you should be able to see the `mariadb` blueprint appear in the database after a few seconds.  To verify, you can run `sqlite3 cfy.db 'select * from blueprints'`.  A log file, `sbroker.log` is created and actively updated.  Look for any errors there if `mariadb` can't be found.
+
+The only update needed for the service config database is the associated binder and binder config for the service.  The example has a [script](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/db-config/configdb) to assist with this update.  Run `configdb cfy.db cloudify/binder/mariadb mariadb` to update the database.
+
+
 
