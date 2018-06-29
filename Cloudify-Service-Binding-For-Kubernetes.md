@@ -126,3 +126,44 @@ If you haven't already, [install the service catalog extension](https://svc-cat.
 To deploy MariaDb, use the [mariadb.yaml](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/k8s/mariadb.yaml) to create the instance.  Run `kubectl create -f mariadb.yaml`.  You will see something like the following pop up in the Cloudify deployments view:
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker3/deployment.png" width="720px" align="center"/>
+
+You can watch Cloudify for completion, or watch Kubernetes via the `kubectl get -f mariadb.yaml -o yaml` command, looking for the following status:
+
+```yaml
+status:
+  asyncOpInProgress: false
+  conditions:
+  - lastTransitionTime: 2018-06-29T05:53:03Z
+    message: The instance was provisioned successfully
+    reason: ProvisionedSuccessfully
+    status: "True"
+    type: Ready
+```
+
+Once the service is available, you can bind to it by using the [binding resource](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/k8s/mariabinding.yaml) in the example like so: `kubectl create -f mariabinding.yaml`.  Completion should only take a few seconds, watch the resource in Kubernetes via `kubectl get -f mariabinding.yaml -o yaml`:
+
+```yaml
+status:
+  asyncOpInProgress: false
+  conditions:
+  - lastTransitionTime: 2018-06-29T06:27:09Z
+    message: Injected bind result
+    reason: InjectedBindResult
+    status: "True"
+    type: Ready
+```
+
+Recall that the binding defined the target secret name as `mariadb-credentials`.  Grabbing the secret from Kubernetes shows the binding created, both in Kubernetes and the database itself `kubectl get secret mariadb-credentials -n test-ns -o yaml`:
+
+```yaml
+data:
+  mysql_ip: MTAuMjM5LjAuODQ=
+  password: QTFhLXpRVXVmVU55Qkpua01iY3E=
+  username: di10b2tlbi1teS1yb2xlLWFJY0xWR2ZsRXRPNnU0T3c=
+```
+Pipe to `base64 -d` for actual values.  The binding is now available for use in Kubernetes.
+
+### Conclusion
+
+This post reviewed the implementation of a service binding implementation for a Cloudify targeted service broker.  It uses Hashicorp Vaults' secret store and secret generation capabilities.  This was one of the major remaining features for the service broker, and a necessary feature for any reasonable production implementation.  Hopefully the journey has been as educational for you as it has for me.  Comments welcome.
+
