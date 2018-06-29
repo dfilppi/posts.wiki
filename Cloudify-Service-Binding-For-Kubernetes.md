@@ -125,4 +125,4 @@ If you haven't already, [install the service catalog extension](https://svc-cat.
 
 To deploy MariaDb, use the [mariadb.yaml](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/k8s/mariadb.yaml) to create the instance.  Run `kubectl create -f mariadb.yaml`.  You will see something like the following pop up in the Cloudify deployments view:
 
-<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker3/deployments.png" width="720px" align="center"/>
+<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker3/deployment.png" width="720px" align="center"/>
