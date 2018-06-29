@@ -96,9 +96,9 @@ That output will be consumed later by the binder to provide credentials to the K
 
 If you have a Vault instance running, you can use that.  It is very easy to [download Vault](https://www.vaultproject.io/downloads.html) and run it yourself, especially in `dev` mode.  If you don't want to do that, the examples directory has a Vault blueprint that installs Vault on Openstack and runs it in dev mode.  You can install it simply on a Cloudify manager with the command `cfy install -b vault -d vault vault/openstack.yaml`.
 
-To configure vault, some utility scripts have been provided.  The first, [1-enabledb](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/vault-config/1-enabledb) enables the database secret engine on Vault.
+To configure vault, some utility scripts have been provided.  The first, [1-enabledb](https://github.com/dfilppi/service-broker/blob/blog3/examples/mariadb/config/vault-config/1-enabledb) enables the database secret engine on Vault.
 
-Next, [2-config-secret](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/vault-config/2-config-secret) write a special secret needed by the Vault binder to configure secret generation once the database is up and running.  The value of the secret is a JSON encoded object that includes the Vault specific role configuration ( beyond the scope of this article, see the [mariadb secret engine doc](https://www.vaultproject.io/docs/secrets/databases/mysql-maria.html) for details), plus some extras.  The first extra is a special token delimited by '{{}}'. The binder will see any string enclosed in '{{}}' as a dict expression from Cloudify outputs.   The other things of interest are the special keys '__path__', '__credpath__', and '__credoutputs__':
+Next, [2-config-secret](https://github.com/dfilppi/service-broker/blob/blog3/examples/mariadb/config/vault-config/2-config-secret) write a special secret needed by the Vault binder to configure secret generation once the database is up and running.  The value of the secret is a JSON encoded object that includes the Vault specific role configuration ( beyond the scope of this article, see the [mariadb secret engine doc](https://www.vaultproject.io/docs/secrets/databases/mysql-maria.html) for details), plus some extras.  The first extra is a special token delimited by '{{}}'. The binder will see any string enclosed in '{{}}' as a dict expression from Cloudify outputs.   The other things of interest are the special keys '__path__', '__credpath__', and '__credoutputs__':
 * `__path__` tells the binder where to write this configuration in Vault.
 * `__credpath__` tells the binder the secret to read from to generate the credentials.
 * `__credoutputs__` tells the binder to add the named Cloudify outputs to the credentials`
@@ -117,13 +117,13 @@ Broker command line: `python sbroker.py --host <cloudify_manager_ip> --port <def
 
 When the broker starts, it creates a SQLite file `cfy.db`.  The `blueprints` table in this file is synchronized asynchronously with the Cloudify blueprint catalog.  If all is well, you should be able to see the `mariadb` blueprint appear in the database after a few seconds.  To verify, you can run `sqlite3 cfy.db 'select * from blueprints'`.  A log file, `sbroker.log` is created and actively updated.  Look for any errors there if `mariadb` can't be found.
 
-The only update needed for the service config database is the associated binder and binder config for the service.  The example has a [script](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/db-config/configdb) to assist with this update.  Run `configdb cfy.db cloudify/binder/mariadb mariadb` to update the database.
+The only update needed for the service config database is the associated binder and binder config for the service.  The example has a [script](https://github.com/dfilppi/service-broker/blob/blog3/examples/mariadb/config/db-config/configdb) to assist with this update.  Run `configdb cfy.db cloudify/binder/mariadb mariadb` to update the database.
 
 # Deploy MariaDb and Bind to it
 
-If you haven't already, [install the service catalog extension](https://svc-cat.io/docs/install/) into your Kubernetes cluster.  Once installed, you point to the Cloudify service broker.  In the example, the [broker.yaml](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/k8s/broker.yaml) first must be customized to use the IP address of the service broker, then run `kubectl create -f broker.yaml`.
+If you haven't already, [install the service catalog extension](https://svc-cat.io/docs/install/) into your Kubernetes cluster.  Once installed, you point to the Cloudify service broker.  In the example, the [broker.yaml](https://github.com/dfilppi/service-broker/blob/blog3/examples/mariadb/config/k8s/broker.yaml) first must be customized to use the IP address of the service broker, then run `kubectl create -f broker.yaml`.
 
-To deploy MariaDb, use the [mariadb.yaml](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/k8s/mariadb.yaml) to create the instance.  Run `kubectl create -f mariadb.yaml`.  You will see something like the following pop up in the Cloudify deployments view:
+To deploy MariaDb, use the [mariadb.yaml](https://github.com/dfilppi/service-broker/blob/blog3/examples/mariadb/config/k8s/mariadb.yaml) to create the instance.  Run `kubectl create -f mariadb.yaml`.  You will see something like the following pop up in the Cloudify deployments view:
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker3/deployment.png" width="720px" align="center"/>
 
@@ -140,7 +140,7 @@ status:
     type: Ready
 ```
 
-Once the service is available, you can bind to it by using the [binding resource](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/k8s/mariabinding.yaml) in the example like so: `kubectl create -f mariabinding.yaml`.  Completion should only take a few seconds, watch the resource in Kubernetes via `kubectl get -f mariabinding.yaml -o yaml`:
+Once the service is available, you can bind to it by using the [binding resource](https://github.com/dfilppi/service-broker/blob/blog3/examples/mariadb/config/k8s/mariabinding.yaml) in the example like so: `kubectl create -f mariabinding.yaml`.  Completion should only take a few seconds, watch the resource in Kubernetes via `kubectl get -f mariabinding.yaml -o yaml`:
 
 ```yaml
 status:
