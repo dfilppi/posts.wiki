@@ -3,7 +3,7 @@ This is the third post in a series about exploring the integration of Cloudify w
 ### Service Binding Concepts
 <img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker3/bindingflow.png" width="512px" align="center"/>
 
-Well that seems simple enough.  Create a resource file in Kubernetes and it gets sent to the service broker.  The service broker get's the credentials for the underlying service and returns them.  After that, the binding requester on Kubernetes can use the credentials to connect.  Note that the binding doesn't actually create a connection, it just returns whatever information is necessary (e.g. credentials, a connection URL, etc...) back to Kubernetes.  That binding request can be quite simple:
+Well that seems simple enough.  Create a resource file in Kubernetes and it generates a request to the service broker.  The service broker gets the credentials for the underlying service and returns them.  After that, the binding requester on Kubernetes can use the credentials to connect.  Note that the binding doesn't actually create a connection, it just returns whatever information is necessary (e.g. credentials, a connection URL, etc...) back to Kubernetes.  That binding request can be quite simple:
 
 ```yaml
 apiVersion: servicecatalog.k8s.io/v1beta1
@@ -37,14 +37,32 @@ class Binder():
 
   @abstractmethod
   def connect(self, creds):
+    """Connect to a secret engine.
+
+       Implemention logic is optional if lazy approach is preferred.
+       Implementions should store connection information
+       No return value
+    """
     pass
 
   @abstractmethod
   def configure(self, config, outputs):
+    """Configure a binding
+
+       If required by the engine, configure the target service.
+       "config" is the secret engine specific configuration for the service.
+       "outputs" is a dictionary of values from the Cloudify deployment
+       that can be used to enrich the configuration.
+       No return value
+    """
     pass
 
   @abstractmethod
   def get_creds(self):
+    """Retrieve credentials from the engine
+
+       Returns a dictionary of credentials for return to K8S.
+    """
     pass
 ```
 
