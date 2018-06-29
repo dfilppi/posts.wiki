@@ -111,5 +111,5 @@ Since the last post, a few additional command line arguments have been added:
 * `--binder` the binder to use.  The default (and only) is 'vault'
 * `--binder-creds` the credentials for connecting to the binder.  These will be binder specific.  In the case of the vault binder, the format is `token@url`.
 
-Broker command line: `python sbroker.py --host <cloudify_manager_ip> --port <default 80> --tenant <cloudify tenant, default 'default_tenant'> --user <cloudify user> --password <cloudify password> --binder <default 'vault'> --binder-creds <vault creds (describe above)>
+Broker command line: `python sbroker.py --host <cloudify_manager_ip> --port <default 80> --tenant <cloudify tenant, default 'default_tenant'> --user <cloudify user> --password <cloudify password> --binder <default 'vault'> --binder-creds <vault creds (describe above)>`
 
