@@ -25,4 +25,25 @@ Now this process is indeed a simple handshake to the service broker, and a simpl
 
 [Vault](https://www.vaultproject.io/intro/) is a secret store.  It's create for storing and retrieving secrets securely, managing the lifespan of stored information (lease & renewal ), revoking secrets, and serving as an in-memory encryption engine.  But as Cloudify already has a secret store, why Vault?  Because Vault also provides the ability host __secret engines__ that can generate and manage secrets for services.  An elegant solution for the service broker is to have Vault generate credentials when binding is requested.  For example, Vault can generate credentials/users for an underlying database according to a policy that limits the lifespan of the credentials, and then delete the credentials upon lease expiration.  Just what the doctor ordered.  
 
-Vault stores secrets using a path concept, similar to a conventional file system.  The access to each path is controlled according to Vault credentials
+Vault stores secrets using a path concept, similar to a conventional file system.  The access to each path is controlled according to Vault credentials.  If I want store a secret in vault, I can simply write it to a path like `secrets/my-secret`.  Besides reading and writing secrets, Vault also uses the secret store to storing configuration for things like secret generation.  To actually perform secret management functions, Vault includes the concept of a `secret engine`.  [Secret engines](https://www.vaultproject.io/intro/getting-started/secrets-engines.html) implement different schemes for different secret management capabilities.  For example, the `kv` (i.e. key value) secret engine responds to read/write/delete operations by encrypting/decrypting and storing or deleting the desired key/value.  On the other hand, the [`database` secret engine](https://www.vaultproject.io/docs/secrets/databases/index.html) generates secrets dynamically by creating them on the underlying database.  When you write to a database secrets engine, you only write to configure it.  When you read, you get generated credentials back.
+
+### Binders
+
+In an effort to not have the project completely married to Vault, the `Binder` concept was born.  The idea is to enable pluggable secret stores/generators.  A `binder` is an class the implements an interface:
+
+```python
+class Binder():
+  __metaclass__ = ABCMeta
+
+  @abstractmethod
+  def connect(self, creds):
+    pass
+
+  @abstractmethod
+  def configure(self, config, outputs):
+    pass
+
+  @abstractmethod
+  def get_creds(self):
+    pass
+```
