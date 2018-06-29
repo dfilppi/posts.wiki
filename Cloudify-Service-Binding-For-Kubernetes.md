@@ -105,7 +105,7 @@ Next, [2-config-secret](https://github.com/dfilppi/service-broker/blob/master/ex
 
 Finally, [3-setrole] creates the role entry in Vault.  Vault [roles](https://www.vaultproject.io/docs/secrets/databases/mysql-maria.html) determine the permissions on the database for the purposes of credential generation.  In this example, receivers of credentials are given access to a specific test database that was created when the MariaDb blueprint was installed.
 
-### Start the broker
+### Step 4: Start the broker
 
 Since the last post, a few additional command line arguments have been added:
 * `--binder` the binder to use.  The default (and only) is 'vault'
@@ -113,11 +113,16 @@ Since the last post, a few additional command line arguments have been added:
 
 Broker command line: `python sbroker.py --host <cloudify_manager_ip> --port <default 80> --tenant <cloudify tenant, default 'default_tenant'> --user <cloudify user> --password <cloudify password> --binder <default 'vault'> --binder-creds <vault creds (describe above)>`
 
-### Update the broker service config
+### Step 5: Update the broker service config
 
 When the broker starts, it creates a SQLite file `cfy.db`.  The `blueprints` table in this file is synchronized asynchronously with the Cloudify blueprint catalog.  If all is well, you should be able to see the `mariadb` blueprint appear in the database after a few seconds.  To verify, you can run `sqlite3 cfy.db 'select * from blueprints'`.  A log file, `sbroker.log` is created and actively updated.  Look for any errors there if `mariadb` can't be found.
 
 The only update needed for the service config database is the associated binder and binder config for the service.  The example has a [script](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/db-config/configdb) to assist with this update.  Run `configdb cfy.db cloudify/binder/mariadb mariadb` to update the database.
 
+# Deploy MariaDb and Bind to it
 
+If you haven't already, [install the service catalog extension](https://svc-cat.io/docs/install/) into your Kubernetes cluster.  Once installed, you point to the Cloudify service broker.  In the example, the [broker.yaml](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/k8s/broker.yaml) first must be customized to use the IP address of the service broker, then run `kubectl create -f broker.yaml`.
 
+To deploy MariaDb, use the [mariadb.yaml](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/k8s/mariadb.yaml) to create the instance.  Run `kubectl create -f mariadb.yaml`.  You will see something like the following pop up in the Cloudify deployments view:
+
+<img src="https://github.com/dfilppi/posts/blob/master/images/servicebroker3/deployments.png" width="720px" align="center"/>
