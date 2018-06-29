@@ -1,3 +1,5 @@
+TODO: REPLACE ALL MASTER GITHUB LINKS WITH TAGGED LINKS
+
 This is the third post in a series about exploring the integration of Cloudify with Kubernetes via the [Service Catalog](https://kubernetes.io/docs/concepts/extend-kubernetes/service-catalog/) feature.  The [first post](https://cloudify.co/2018/03/07/kubernetes-from-the-inside-out/) explored the foundational concepts and set the stage for a [project](https://github.com/dfilppi/service-broker) to develop a service broker for Cloudify.  The [second post](https://cloudify.co/2018/04/17/provisioning-cloudify-services-with-kubernetes/) described the architecture of the project, and provided a basic capability to list and provision services from and to a Cloudify server.  The last major missing feature in the project was service binding.  Service binding is the process of providing connection information for services that require it, which most do.  Starting and connecting to a database service is a common example.  This post describes the details of service binding and the implementation of it in the service broker project.
 
 ### Service Binding Concepts
@@ -72,6 +74,38 @@ In the service broker, the `vault` binder is the default (and only) implementati
 
 In order for binding to actually work, some configuration is necessary both in the binder (aka Vault), and the service broker itself.  I'll describe the process of configuring a MariaDb database for consumption.  All work is Openstack oriented, however the concepts apply universally.
 
-### Step 1: MariaDb Blueprint
+### Step 1: Openstack Network
 
-In order to consume MariaDb at all, including binding to it, requires a Cloudify blueprint.  For binding in particular, outputs need to be configured that will expose whatever deployment specific information is needed for binding.  In this case, exposing the public IP of the server is sufficient.
+The first step is to run the install workflow on the [Openstack network blueprint](https://github.com/dfilppi/service-broker/tree/master/examples/mariadb/openstack-network-blueprint) that is included in the `examples/mariadb` directory.  To make your life easier with these instructions, name the deployment 'openstack-network'.
+
+### Step 2: MariaDb Blueprint
+
+Now that the base network has been created, we can prepare a blueprint for service broker provisioning and binding.  For binding in particular, outputs need to be configured that will expose whatever deployment specific information is needed for binding.  In this case, exposing the public IP of the server is sufficient.  Included in the project examples is a [MariaDb blueprint](https://github.com/dfilppi/service-broker/tree/master/examples/mariadb) that exposes a single output: `mysql_ip`. 
+
+```yaml
+outputs:
+
+  mysql_ip:
+    description: Cluster Addresses
+    value: { get_attribute: [ mysql_ip, floating_ip_address ] }
+```
+
+That output will be consumed later by the binder to provide credentials to the Kubernetes resident consumer.  Name the blueprint 'mariadb' for the sake of this guide.
+
+### Step 3: Start and configure Vault
+
+If you have a Vault instance running, you can use that.  It is very easy to [download Vault](https://www.vaultproject.io/downloads.html) and run it yourself, especially in `dev` mode.  If you don't want to do that, the examples directory has a Vault blueprint that installs Vault on Openstack and runs it in dev mode.  You can install it simply on a Cloudify manager with the command `cfy install -b vault -d vault vault/openstack.yaml`.
+
+To configure vault, some utility scripts have been provided.  The first, [1-enabledb](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/vault-config/1-enabledb) enables the database secret engine on Vault.
+
+Next, [2-config-secret](https://github.com/dfilppi/service-broker/blob/master/examples/mariadb/config/vault-config/2-config-secret) write a special secret needed by the Vault binder to configure secret generation once the database is up and running.  The value of the secret is a JSON encoded object that includes the Vault specific role configuration ( beyond the scope of this article, see the [mariadb secret engine doc](https://www.vaultproject.io/docs/secrets/databases/mysql-maria.html) for details), plus some extras.  The first extra is a special token delimited by '{{}}'. The binder will see any string enclosed in '{{}}' as a dict expression from Cloudify outputs.   The other things of interest are the special keys '__path__', '__credpath__', and '__credoutputs__':
+* `__path__` tells the binder where to write this configuration in Vault.
+* `__credpath__` tells the binder the secret to read from to generate the credentials.
+* `__credoutputs__` tells the binder to add the named Cloudify outputs to the credentials`
+
+Finally, [3-setrole] creates the role entry in Vault.  Vault [roles](https://www.vaultproject.io/docs/secrets/databases/mysql-maria.html) determine the permissions on the database for the purposes of credential generation.  In this example, receivers of credentials are given access to a specific test database that was created when the MariaDb blueprint was installed.
+
+### Start the broker
+
+Since the last post, a few additional command line arguments have been added:
+* 
