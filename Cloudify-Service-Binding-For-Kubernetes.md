@@ -29,7 +29,7 @@ Vault stores secrets using a path concept, similar to a conventional file system
 
 ### Binders
 
-In an effort to not have the project completely married to Vault, the `Binder` concept was born.  The idea is to enable pluggable secret stores/generators.  A `binder` is an class the implements an interface:
+In an effort to not have the project completely married to Vault, the `Binder` concept was born.  The idea is to enable pluggable secret stores/generators.  A `binder` is an class the implements an interface/ABC:
 
 ```python
 class Binder():
@@ -66,3 +66,12 @@ class Binder():
     pass
 ```
 
+In the service broker, the `vault` binder is the default (and only) implementation.  The only reason to explain this detail, is that understanding the binder interface makes the process of setting up a service for consumption by the service broker make sense.
+
+### Preparing A Service For Binding
+
+In order for binding to actually work, some configuration is necessary both in the binder (aka Vault), and the service broker itself.  I'll describe the process of configuring a MariaDb database for consumption.  All work is Openstack oriented, however the concepts apply universally.
+
+### Step 1: MariaDb Blueprint
+
+In order to consume MariaDb at all, including binding to it, requires a Cloudify blueprint.  For binding in particular, outputs need to be configured that will expose whatever deployment specific information is needed for binding.  In this case, exposing the public IP of the server is sufficient.
