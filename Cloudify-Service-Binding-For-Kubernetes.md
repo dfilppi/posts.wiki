@@ -163,5 +163,5 @@ Pipe to `base64 -d` for actual values.  The binding is now available for use in 
 
 ### Conclusion
 
-This post reviewed the implementation of a service binding implementation for a Cloudify targeted service broker.  It uses Hashicorp Vaults' secret store and secret generation capabilities.  This was one of the major remaining features for the service broker, and a necessary feature for any reasonable production implementation.  Hopefully the journey has been as educational for you as it has for me.  Comments welcome.
+This post reviewed the implementation of a service binding implementation for a Cloudify targeted service broker.  It uses Hashicorp Vaults' secret store and secret generation capabilities.  This was one of the major remaining features for the service broker, and a necessary feature for any reasonable production implementation.  Hopefully the journey has been as educational for you as it has for me.  The source is available on [github](https://github.com/dfilppi/service-broker/tree/blog3).  Comments welcome.
 
