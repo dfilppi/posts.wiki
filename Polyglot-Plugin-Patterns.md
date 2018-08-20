@@ -33,3 +33,20 @@ Python packaging is picky about the `setup.py` file which drives the packaging. 
     license='LICENSE'
 ...
 ```
+The other entries in the file are related to the packaging of the plugin Go code.  The actual meat of your plugin lives under `golang_adapter/src/plugin` by convention.
+
+### Plugin Authoring Nano-Framework for Go
+
+You may have noticed the `go.py` file under in the `golang_adapter` directory.  This is a little Python shim that wraps the Go code that constitutes the plugin. You normally don't want to touch this.  Let's return to the `golang_adapter/src/plugin` directory.  Here you find 3 files:
+* `operations.go` - The actual Go functions that will implement your plugin
+* `plugin.go` - The main entry point and operation caller.
+* `util.go` - Not meant to be modified.  Currently just provides the deployment proxy client to Go.
+
+The basic operation of runtime of a Go plugin is simple:
+* `go.py` is called by Cloudify based on the configuration in `plugin.yaml`.  More on that later.
+* `go.py` is passed a function name
+* * On the first call to the plugin, the Go code is built
+* * The context proxy process is started.  More on that later.
+* * The function name is passed to the Go executable as a parameters, along with function parm.
+* `plugin.go` maps the function name and arguments to a function in the `operations.go` file.
+
