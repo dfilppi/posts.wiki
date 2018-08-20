@@ -50,3 +50,24 @@ The basic operation of runtime of a Go plugin is simple:
 * * The function name is passed to the Go executable as a parameters, along with function parm.
 * `plugin.go` maps the function name and arguments to a function in the `operations.go` file.
 
+The `plugin.yaml` file in the plugin root directory is a file that only has meaning to Cloudify.  It is included in Cloudify blueprints, and typically provides types, relationships, and workflow declarations for use with the plugin code.  An aspect of these definitions is the mapping from symbolic YAML names to plugin code.  When you create your own plugin, you will provide you own `plugin.yaml` containing whatever types you want to provide; the contents provided are just for the example.  Look at the example type defined in `plugin.yaml`:
+```yaml
+  golang.Test:
+    derived_from: cloudify.nodes.Root
+    properties:
+      prop1:
+        type: string
+      prop2:
+        type: integer
+    interfaces:
+      cloudify.interfaces.lifecycle:
+        create:
+          implementation: goplugin.golang_adapter.go.callgo
+          inputs:
+            func:
+              description: the go function to call
+              type: string
+            args:
+              description: arg dict to pass
+              default: {}
+```
