@@ -71,3 +71,39 @@ The `plugin.yaml` file in the plugin root directory is a file that only has mean
               description: arg dict to pass
               default: {}
 ```
+Before digging into this, you should get a basic overview of Cloudify DSL type definitions in the [wiki](https://docs.cloudify.co/4.4.0/developer/blueprints/spec-node-types/).  You should also visit the [workflows](https://docs.cloudify.co/4.4.0/developer/blueprints/spec-workflows/) and [plugins](https://docs.cloudify.co/4.4.0/developer/blueprints/spec-plugins/) areas.
+
+The `plugin.yaml` defines a single type called golang.Test that has a view properties and a single mapping to a Go defined operation.  Note the `create` lifecycle method is mapped to the `goplugin.golang_adapter.go.callgo` Python defined operation (in go.py).  As a Go plugin author, you will __always__ have this same mapping.  The actual Go code is linked by the `func` input, and the valid args to the Go function are provided by the `args` input.  In a real type, you might provide defaults for both of these, so blueprint authors wouldn't need to see it.  In this example, I've left it explicit.
+
+Now lets switch focus to the actual example blueprint in the `examples/local-blueprint.yaml` file.  Here we see our type being consumed:
+```yaml
+  gotest:
+    type: golang.Test
+    properties:
+      prop1: prop1_val
+      prop2: 9
+    interfaces:
+      cloudify.interfaces.lifecycle:
+        create:
+          inputs:
+            func: func1
+            args:
+              arg1: val1
+```
+Note the inputs to the `create` lifecycle method are telling the plugin to call `func1` in the plugin with the supplied args.  Again, if in your case it is possible to have defaults for both of these, the blueprint can eliminate the whole `interfaces` section.  Of course, I've just demonstrated the mapping of the `create` lifecycle method.  You can map any or all of the others.  The first one that is actually called will trigger the platform build of your Go code on the target server (if it runs remotely).  
+
+### The Context Proxy Client for Go
+
+In the `util.go` file is a Go implementation of the [context proxy](https://docs.cloudify.co/4.4.0/working_with/official_plugins/script/#context-proxy) client.  When your Go plugin code is executed, the context proxy is started and fields requests from the client.  The client and proxy form a bridge between Go and Python for the purpose of allowing your plugin to retrieve properties values from the blueprint, fetch and store runtime properties in the deployment, and log messages.  See the `operations.go` file for usage examples.
+
+## Trying it out
+
+To actually run the example, can follow these steps (on Linux):
+
+1) `git clone http://github.com/dfilppi/goplugin`
+2) [Install](https://docs.cloudify.co/4.4.0/install_maintain/installation/installing-cli/) the Cloudify CLI.
+3) cd to the `examples` directory
+4) `cfy init local-blueprint.yaml --install-plugins`
+5) `cfy ex st install -b examples`
+
+The install will call the `func1` example operation to be called.  It uses the context proxy to fetch properties and attributes and log some messages.
