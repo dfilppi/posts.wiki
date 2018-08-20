@@ -107,3 +107,7 @@ To actually run the example, can follow these steps (on Linux):
 5) `cfy ex st install -b examples`
 
 The install will call the `func1` example operation to be called.  It uses the context proxy to fetch properties and attributes and log some messages.
+
+## Conclusion
+
+That's a lot of writing for something that isn't really all that complicated.  By reusing the `goplugin` example as a starting point, you can develop your own Cloudify plugins without writing Python.  I'll follow up with another, hopefully shorter post, describing the Java plugin example, which uses the same basic ideas, but is different enough to warrant it's own discussion.  If you missed it above, the code is [here](https://github.com/dfilppi/goplugin). Comments welcome.
