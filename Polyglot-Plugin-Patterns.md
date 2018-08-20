@@ -7,7 +7,7 @@ Plugins in Cloudify are the means of adding functionality to blueprints by packa
 
 Plugins define operations (among other things), which are just Python functions that get tied to life cycle methods in blueprints.  What those functions do is up to the plugin author.  One of the things an author might do in a plugin is call another language.  Actually plugins do that all the time via REST APIs.  All that is needed for a Go plugin to function is package it correctly in a Python package, associate relevant Go code, and throw in a little glue code.
 
-<img src="https://github.com/dfilppi/posts/blob/master/images/goplugin/plugin-layers.png" width="720px" align="center"/>
+<img src="https://github.com/dfilppi/posts/blob/master/images/goplugin/plugin-layers.png" width="380px" align="center"/>
 
 ## The Script Plugin
 
