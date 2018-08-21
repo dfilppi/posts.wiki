@@ -21,7 +21,7 @@ Consider the Cloudify script plugin. It allows you to run arbitrary shell script
 
 Relative to the "big three" ( Javascript, Java, and Python), Go is a niche language.  Unlike those other languages, it doesn't use an interpreter (or GIT compiler ) to produce runnable code.  It is 'C', the sequel, and like 'C' requires compilation and linking steps to produce actual runnable platform specific executables.  This is significant when considering a Go plugin, as plugins are ideally portable packages.  
 
-The example Go [plugin](https://github.com/dfilppi/goplugin) is meant to serve as a starting point for developing Go plugins.  It has certain conventions and assumptions built in that hopefully aren't too limiting.  As a Go programmer, you can largely ignore the Python in the project, as it only exists to launch your Go code.  You may even be able to ignore the project structure somewhat, but you can't change its' organization, or the Python packaging mechanism upon which everything relies will be broken.
+The example Go [plugin](https://github.com/dfilppi/goplugin/tree/post1) is meant to serve as a starting point for developing Go plugins.  It has certain conventions and assumptions built in that hopefully aren't too limiting.  As a Go programmer, you can largely ignore the Python in the project, as it only exists to launch your Go code.  You may even be able to ignore the project structure somewhat, but you can't change its' organization, or the Python packaging mechanism upon which everything relies will be broken.
 
 ### Organization
 
@@ -98,11 +98,15 @@ Note the inputs to the `create` lifecycle method are telling the plugin to call 
 
 In the `util.go` file is a Go implementation of the [context proxy](https://docs.cloudify.co/4.4.0/working_with/official_plugins/script/#context-proxy) client.  When your Go plugin code is executed, the context proxy is started and fields requests from the client.  The client and proxy form a bridge between Go and Python for the purpose of allowing your plugin to retrieve properties values from the blueprint, fetch and store runtime properties in the deployment, and log messages.  See the `operations.go` file for usage examples.
 
+### Error Handling
+
+Plugins communicate their status to Cloudify by raising exceptions; `NonRecoverableError` for errors that retrying will not fix, and `RecoverableError` for errors that might be fixed via retry.  The Go plugin communicates these by it's exit status:  0 for success, 1 for `RecoverableError`, and 2 for `NonRecoverableError`.  
+
 ## Trying it out
 
 To actually run the example, can follow these steps (on Linux):
 
-1) `git clone http://github.com/dfilppi/goplugin`
+1) `git clone -b post1 http://github.com/dfilppi/goplugin`
 2) [Install](https://docs.cloudify.co/4.4.0/install_maintain/installation/installing-cli/) the Cloudify CLI.
 3) cd to the `examples` directory
 4) `cfy init local-blueprint.yaml --install-plugins`
@@ -112,4 +116,4 @@ The install will call the `func1` example operation to be called.  It uses the c
 
 ## Conclusion
 
-That's a lot of writing for something that isn't really all that complicated.  By reusing the `goplugin` example as a starting point, you can develop your own Cloudify plugins without writing Python.  I'll follow up with another, hopefully shorter post, describing the Java plugin example, which uses the same basic ideas, but is different enough to warrant it's own discussion.  If you missed it above, the code is [here](https://github.com/dfilppi/goplugin). Comments welcome.
+That's a lot of writing for something that isn't really all that complicated.  By reusing the `goplugin` example as a starting point, you can develop your own Cloudify plugins without writing Python.  I'll follow up with another, hopefully shorter post, describing the Java plugin example, which uses the same basic ideas, but is different enough to warrant it's own discussion.  If you missed it above, the code is [here](https://github.com/dfilppi/goplugin/tree/post1). Comments welcome.
