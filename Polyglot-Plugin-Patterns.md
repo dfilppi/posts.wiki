@@ -1,3 +1,5 @@
+<img align="right" width="180" height="180" src="https://github.com/dfilppi/posts/blob/master/images/goplugin/plug.png">
+
 For a long time now, I've told those that were interested that plugins for Cloudify don't necessarily have to be written in Python, and then waved my hands about how non-Python plugins could be created. Recently, I was asked from a Go shop whether plugins could be written in Go, and I did my usual 
  assurances and hand waving.  However, this time, I actually went and wrote a Go plugin.  That was so satisfying that I followed it up with a Java plugin.  This post explores those example plugins.  This post is meant mostly for a plugin developer audience.  If you aren't a developer, just retain that you don't have to write plugins in Python.
 
