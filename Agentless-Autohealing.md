@@ -41,7 +41,7 @@ The heal workflow operates by tearing down and relinking relationships.  When th
         unlink:
           implementation: healer.cloudify_healer.stopper.stop
 ```
-Note the `launcher.launch`, which triggered during the initial install and after every heal.  Also note the `unlink` implementation (`stopper.stop`).  This is also triggered during a heal, but is basically a no-op, since by definition the heal caused the daemon to exit.  It's purpose is to clean up the daemon during a normal uninstall process.
+Note the `launcher.launch`, which is triggered during the initial install and after every heal.  Also note the `unlink` implementation (`stopper.stop`).  This is also triggered during a heal, but is basically a no-op, since by definition the heal caused the daemon to exit.  It's purpose is to clean up the daemon during a normal deployment uninstall process.
 
 ### Future And Limitations
 
