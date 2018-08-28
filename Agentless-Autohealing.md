@@ -8,7 +8,7 @@ One of the Cloudify manager's distinctive features is the ability to perform aut
 
 The agentless autohealing capability is packaged as a [plugin](https://github.com/dfilppi/cloudify-healer-plugin/tree/post08282018).  The plugin defines a single type, and a single relationship.  The type, `cloudify.nodes.Healer`, mainly serves as a configuration node.  The relationship does the heavy lifting.  The idea is that the `Healer` node is connected to a compute node via the `cloudify.relationships.healer_connected_to` relationship.
 
-<image showing healer connected to some compute node>
+<img align="center" width="580" src="https://github.com/dfilppi/posts/blob/master/images/agentless-healer/healer-compute.png">
 
 The Healer has a few built in kinds of "probes":
 * `ping` - Simple ICMP liveness check to the IP of the connected compute node.
