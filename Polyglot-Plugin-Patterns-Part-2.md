@@ -32,7 +32,7 @@ Note that the `implementation` definition points to a `calljava` function.   Thi
 Included in the plugin is a sample Java Maven project (in [java-src](https://github.com/dfilppi/javaplugin/tree/post2/java-src)) that shows an example implementation of Java operations.  It also includes a little toolkit and some conventions for plugin writing.
 
 #### Plugin.java
-Look down in [java-src/src/main/java/com/def/plugin](https://github.com/dfilppi/javaplugin/tree/post2/java-src/src/main/java/com/def/plugin) and note the `Plugin.java` class.  This is the home of the Java main method that serves as the entry point for the jar.  The implementation is extremely simple: it takes the `opclass` input mentioned earlier, creates and instance of it, and passes the supplies `args` input as parameters.  Operations are defined as classes that implement the `com.def.plugin.operations.Operation` class.  This class defines a single `execute` method:
+Look down in [java-src/src/main/java/com/cloudify/plugin](https://github.com/dfilppi/javaplugin/tree/post2/java-src/src/main/java/com/cloudify/plugin) and note the `Plugin.java` class.  This is the home of the Java main method that serves as the entry point for the jar.  The implementation is extremely simple: it takes the `opclass` input mentioned earlier, creates and instance of it, and passes the supplies `args` input as parameters.  Operations are defined as classes that implement the `com.def.plugin.operations.Operation` class.  This class defines a single `execute` method:
 ```java
 public interface Operation {
 	void execute(int ctx_port, String [] args) throws Exception;
@@ -40,7 +40,7 @@ public interface Operation {
 ```
 Note the first argument: the context port.  This is the port that the context proxy mentioned earlier is listening on.  It is started by the Python shim.
 #### Operations
-Operations are implementations of the Operation interface.  An [example](https://github.com/dfilppi/javaplugin/blob/post2/java-src/src/main/java/com/def/plugin/operations/TestOperation.java) is provided:
+Operations are implementations of the Operation interface.  An [example](https://github.com/dfilppi/javaplugin/blob/post2/java-src/src/main/java/com/cloudify/plugin/operations/TestOperation.java) is provided:
 ```
 public void execute(int ctx_port, String[] args) throws Exception{
   Context ctx = new Context(ctx_port);
@@ -58,7 +58,7 @@ public void execute(int ctx_port, String[] args) throws Exception{
 Note that, like the Go plugin, it is calling the Cloudify context to get and write properties and attributes, as well as log messages.  This functionality is provided by a class we haven't discussed yet: `Context`.
 
 #### The Context Class
-The last part of the little toolkit is the [Context](https://github.com/dfilppi/javaplugin/blob/post2/java-src/src/main/java/com/def/plugin/Context.java) class.  It's a java implementation of a client for the Cloudify context proxy.  If you recall, the context proxy is a little HTTP endpoint that translates a JSON request into Python Cloudify context calls and vice-versa.  Since there is no typesafe definition of the context API, strings are used to marshal back and forth.  We saw the equivalent of this in the Go example.  Usage should be clear from the example.
+The last part of the little toolkit is the [Context](https://github.com/dfilppi/javaplugin/blob/post2/java-src/src/main/java/com/cloudify/plugin/Context.java) class.  It's a java implementation of a client for the Cloudify context proxy.  If you recall, the context proxy is a little HTTP endpoint that translates a JSON request into Python Cloudify context calls and vice-versa.  Since there is no typesafe definition of the context API, strings are used to marshal back and forth.  We saw the equivalent of this in the Go example.  Usage should be clear from the example.
 
 ### Intended Usage Process
 To use this project for your own plugins, there is an intended process:
