@@ -10,7 +10,7 @@ In the case of Go code, which must be built for each target architecture, the so
 
 ### The Java Plugin Approach
 
-With all approaches, a non-Python plugin needs an executable to run.  In the case of Java, this is an executable jar.  Unlike Go, Java doesn't need to be built per-architecture, so it can be built in advance and the resulting jar packaged with the [plugin](https://github.com/dfilppi/javaplugin/tree/post2).  By convention, this plugin is named `plugin.jar`.  Look at the project [example](https://github.com/dfilppi/javaplugin/tree/post2/examples) for usage.  The plugin defines a single example type ( in a real plugin, you'd define your own type ), that includes a couple of sample properties.  The part as a plugin author that you would reuse is the `create` lifecycle operation mapping.  
+With all approaches, a non-Python plugin needs an executable to run.  In the case of Java, this is an executable jar.  Unlike Go, Java doesn't need to be built per-architecture, so it can be built in advance and the resulting jar packaged with the [plugin](https://github.com/dfilppi/javaplugin/tree/post2).  By convention, this plugin is named `plugin.jar`.  Look at the project [example](https://github.com/dfilppi/javaplugin/blob/post2/examples/local-blueprint.yaml) for usage.  The plugin defines a single example type ( in a real plugin, you'd define your own type ), that includes a couple of sample properties.  The part as a plugin author that you would reuse is the `create` lifecycle operation mapping.  
 ```yaml
     interfaces:
       cloudify.interfaces.lifecycle:
