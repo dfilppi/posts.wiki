@@ -42,18 +42,18 @@ Note the first argument: the context port.  This is the port that the context pr
 #### Operations
 Operations are implementations of the Operation interface.  An [example](https://github.com/dfilppi/javaplugin/blob/post2/java-src/src/main/java/com/def/plugin/operations/TestOperation.java) is provided:
 ```
-	public void execute(int ctx_port, String[] args) throws Exception{
-		Context ctx = new Context(ctx_port);
+public void execute(int ctx_port, String[] args) throws Exception{
+  Context ctx = new Context(ctx_port);
 
-		ctx.call_context("instance","runtime_properties","some_prop","some_val");
-		ctx.call_context("logger","info","set some_prop = some_val");
-		String resp = ctx.call_context("instance", "runtime_properties", "some_prop");
-		ObjectMapper mapper = new ObjectMapper();
-		JsonNode root = mapper.readTree(resp);
-		String val = root.findValue("payload").asText();
-		ctx.call_context("logger","info","fetched some_prop = "+ val);
+  ctx.call_context("instance","runtime_properties","some_prop","some_val");
+  ctx.call_context("logger","info","set some_prop = some_val");
+  String resp = ctx.call_context("instance", "runtime_properties", "some_prop");
+  ObjectMapper mapper = new ObjectMapper();
+  JsonNode root = mapper.readTree(resp);
+  String val = root.findValue("payload").asText();
+  ctx.call_context("logger","info","fetched some_prop = "+ val);
 				
-	}
+}
 ```
 Note that, like the Go plugin, it is calling the Cloudify context to get and write properties and attributes, as well as log messages.  This functionality is provided by a class we haven't discussed yet: `Context`.
 
