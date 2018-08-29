@@ -58,7 +58,7 @@ public void execute(int ctx_port, String[] args) throws Exception{
 Note that, like the Go plugin, it is calling the Cloudify context to get and write properties and attributes, as well as log messages.  This functionality is provided by a class we haven't discussed yet: `Context`.
 
 #### The Context Class
-The last part of the little toolkit is the [Context](https://github.com/dfilppi/javaplugin/blob/post2/java-src/src/main/java/com/cloudify/plugin/Context.java) class.  It's a java implementation of a client for the Cloudify context proxy.  If you recall, the context proxy is a little HTTP endpoint that translates a JSON request into Python Cloudify context calls and vice-versa.  Since there is no typesafe definition of the context API, strings are used to marshal back and forth.  We saw the equivalent of this in the Go example.  Usage should be clear from the example.
+The last part of the little toolkit is the [Context](https://github.com/dfilppi/javaplugin/blob/post2/java-src/src/main/java/com/cloudify/plugin/context/Context.java) class.  It's a java implementation of a client for the Cloudify context proxy.  If you recall, the context proxy is a little HTTP endpoint that translates a JSON request into Python Cloudify context calls and vice-versa.  Since there is no typesafe definition of the context API, strings are used to marshal back and forth.  We saw the equivalent of this in the Go example.  Usage should be clear from the example.
 
 ### Intended Usage Process
 To use this project for your own plugins, there is an intended process:
