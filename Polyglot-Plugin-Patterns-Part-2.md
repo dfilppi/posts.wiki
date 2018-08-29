@@ -70,5 +70,16 @@ To use this project for your own plugins, there is an intended process:
 6. Build the plugin with [wagon](https://github.com/cloudify-cosmo/wagon) like any other plugin.
 7. Upload it and use it.
 
+
+### Running The Example
+
+To run the example, you just need a Cloudify CLI ( `pip install cloudify`):
+* install a JRE
+* cd to the example directory
+* run `cfy init -r local-blueprint.yaml --install-plugins`
+* run `cfy install local-blueprint.yaml`
+
+The example just shows the operation calling the java code, accessing the proxy object to set and get runtime properties, and use Cloudify logging.
+
 ### Conclusion
 This post concludes a short series about writing plugins for Cloudify in languages other than Python.  At this point I think a pattern should have become apparent and the same approach can be applied to other languages.  With this post I think I've covered at least 80% of the world's programmers language-wise.  The source for the example is [here](https://github.com/dfilppi/javaplugin/tree/post2).  Comments and questions welcome as always.
