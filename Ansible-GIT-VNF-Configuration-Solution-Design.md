@@ -1,4 +1,5 @@
-<TODO: INSERT IMAGE>
+<img src="https://github.com/dfilppi/posts/blob/master/images/ansible-git/heading.png">
+
 ## Introduction
 Ansible is a widely used automation tool for infrastructure configuration that Cloudify interacts with via the new [Ansible Plugin](https://wp.cloudify.co/2019/04/02/Cloudify-Ansible-Support).  The plugin connects lifecycle steps in Cloudify blueprints to Ansible playbooks.  The operational model of the plugin dictates that the playbooks be included as part of the blueprint that uses them.  But what if the user wishes the playbook repository be managed apart from Cloudify?  This post describes a recent solution architecture that combines [Git](https://git-scm.com/) goodness, especially shared access and versioning, to an Ansible playbook file system.
 
