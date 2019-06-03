@@ -5,7 +5,6 @@ Ansible is a widely used automation tool for infrastructure configuration that C
 ## Quick Ansible Review
 Ansible organizes automations into "Playbooks".  Playbooks are text files in YAML syntax, composed of "plays".  Plays are high level automation steps consisting of tasks.  Tasks are run sequentially and ultimately implemented by the platform remote shell (typically ssh or winrm).  Playbooks are associated with "inventory", which represent host targets for the playbook.  Inventory is represented by a file that is supplied to Ansible during playbook run.  Ansible goes far beyond these basic primitives, but these basic concepts are sufficient for understanding the solution.
 <img src="https://github.com/dfilppi/posts/blob/master/images/ansible-git/ansible.png">
-
 ## Enter Git
 The solution requirements included playbook management external to Cloudify blueprints.  Using a shared file system would be error prone, given possible simultaneous edits, and the possibility of Cloudify accessing the playbook during an heal or scale workflow while the playbook was partially updated.  To deal with both of these scenarios, and to add overall flexibility in managing playbooks, git was chosen to manage the playbooks.  Playbook creation, editing, and deletion would be managed by git, and Cloudify blueprints would be configured to refer to specific repository tags.
 
