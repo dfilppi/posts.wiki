@@ -4,7 +4,7 @@ Ansible is a widely used automation tool for infrastructure configuration that C
 
 ## Quick Ansible Review
 Ansible organizes automations into "Playbooks".  Playbooks are text files in YAML syntax, composed of "plays".  Plays are high level automation steps consisting of tasks.  Tasks are run sequentially and ultimately implemented by the platform remote shell (typically ssh or winrm).  Playbooks are associated with "inventory", which represent host targets for the playbook.  Inventory is represented by a file that is supplied to Ansible during playbook run.  Ansible goes far beyond these basic primitives, but these basic concepts are sufficient for understanding the solution.
-
+<img src="https://github.com/dfilppi/posts/blob/master/images/ansible-git/ansible.png">
 ## Enter Git
 
 ## Conclusion
