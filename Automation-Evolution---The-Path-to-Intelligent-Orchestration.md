@@ -9,8 +9,10 @@ Declarative programming provides yet another layer of abstraction where the init
 
 So why is that important?  Declarative languages can bridge the gap between programmers and non-programmers, which can make system design more accessible and understandable.  The "declaration" (sometimes called model or intent) of the designer is interpreted by an imperative engine specific to the problem domain.  In the case of SQL, a query planner evaluates SQL an produces a database specific set of commands.  In the case HTML, the browser engine produces a series of drawing commands.  Likewise, Kubernetes resource descriptors are interpreted by controllers (e.g. the scheduler) to perform complex operations in the Kubernetes environment.  
 
-## TOSCA<sup id="fn2">2. [Text of footnote 2]<a href="#ref2" title="Jump back to footnote 2 in the text.">↩</a></sup> As A Declarative Meta Language
-
+## TOSCA As A Declarative Meta Language
+TOSCA<sup><a href="#fn2" id="ref2">2</a></sup>
 ## Conclusion
 
-[^2] https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=tosca
+<hr>
+<sup id="fn2">2. [Text of footnote 2]<a href="#ref2" title="Jump back to footnote 2 in the text.">
+</a></sup>
