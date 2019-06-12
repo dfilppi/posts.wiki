@@ -14,5 +14,4 @@ TOSCA<sup><a href="#fn2" id="ref2">2</a></sup>
 ## Conclusion
 
 <hr>
-<sup id="fn2">2. [Text of footnote 2]<a href="#ref2" title="Jump back to footnote 2 in the text.">
-</a></sup>
+<sup id="fn2">2. <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=tosca">OASIS TOSCA</a><a href="#ref2" title="Jump back to footnote 2 in the text.">↵</a></sup>
