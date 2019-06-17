@@ -9,7 +9,9 @@ DCAE platform bootstrap is performed by Cloudify (Docker container), after itsel
 
 DCAE service level orchestration is also provided by Cloudify, which manages the full data collection and eventing infrastructure lifecycle.  Data collection must be initiated by the DCAE on demand from [CLAMP](https://wiki.onap.org/display/DW/CLAMP+Project)(closed loop automation), or the DCAE's deployment API on a per service basis.  Required Cloudify blueprints are parameterized by JSON inputs, and deployed via Cloudify to initiate data collection, analytics and events as specified.  
 
-<img style="margin: auto;width: 50%; align="center" src="https://github.com/dfilppi/posts/blob/master/images/onap-cloudify/dcae2.png">
+<p align="center">
+<img src="https://github.com/dfilppi/posts/blob/master/images/onap-cloudify/dcae2.png">
+</p>
 
 ## SO - Service Orchestration
 The [SO](https://wiki.onap.org/pages/viewpage.action?pageId=4719246) project concerns itself with top level orchestration of network services in ONAP.  The SO conceptually breaks down network functions into "VDUs" (VNF deployment units).  The VDU concept was invented to permit individual VNFs to span multiple compute instances.  Initially the only downstream orchestrator for VDUs was Openstack [HEAT](https://wiki.openstack.org/wiki/Heat).  To enable for more flexibility, the concept of a VDU plugin was introduced with Cloudify being an implementation (along with HEAT).  This enables the greater flexibility of TOSCA and Cloudify plugins, far beyond Openstack, to be brought to bear on the infrastructure orchestration domain.
