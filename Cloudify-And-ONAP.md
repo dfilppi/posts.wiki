@@ -3,16 +3,16 @@ Cloudify and ONAP have a long history and a relationship that continues.  Cloudi
 
 ## DCAE - Data Collection, Analytics, and Events
 The [DCAE](https://wiki.onap.org/display/DW/Data+Collection+Analytics+and+Events+Project) project concerns itself with service metrics and event collection, and analytics.  Platform components of DCAE, including the Cloudify Manager, are deployed via Helm as defined in the OOM project in the [dcaegen2](https://gerrit.onap.org/r/gitweb?p=oom.git;a=tree;f=kubernetes/dcaegen2;hb=HEAD) chart.  For more details see the [documentation](https://onap.readthedocs.io/en/dublin/submodules/dcaegen2.git/docs/sections/installation_oom.html).
-
-DCAE service level orchestration is provided by Cloudify, which manages the full data collection and eventing infrastructure lifecycle.  Data collection must be initiated by the DCAE on demand from [CLAMP](https://wiki.onap.org/display/DW/CLAMP+Project)(closed loop automation), or DCAE's deployment API on a per service basis.  Required Cloudify blueprints are parameterized by JSON inputs during SDC model definition, and deployed via Cloudify to initiate data collection, analytics and events as specified.  Services include [Holmes](https://wiki.onap.org/pages/viewpage.action?pageId=5734499), [TCA](https://wiki.onap.org/display/DW/TCA+application)(analytics), [VES](https://docs.onap.org/en/casablanca/submodules/dcaegen2.git/docs/sections/services/ves-http/)(metrics streaming), [SNMP trap collection](https://docs.onap.org/en/casablanca/submodules/dcaegen2.git/docs/sections/services/snmptrap/) and [others](https://onap.readthedocs.io/en/latest/submodules/dcaegen2.git/docs/sections/architecture.html).
-
 <p align="center">
 <img src="https://github.com/dfilppi/posts/blob/master/images/onap-cloudify/dcae2.png">
 </p>
+DCAE service level orchestration is provided by Cloudify, which manages the full data collection and eventing infrastructure lifecycle.  Data collection must be initiated by the DCAE on demand from [CLAMP](https://wiki.onap.org/display/DW/CLAMP+Project)(closed loop automation), or DCAE's deployment API on a per service basis.  Required Cloudify blueprints are parameterized by JSON inputs during SDC model definition, and deployed via Cloudify to initiate data collection, analytics and events as specified.  Services include [Holmes](https://wiki.onap.org/pages/viewpage.action?pageId=5734499), [TCA](https://wiki.onap.org/display/DW/TCA+application)(analytics), [VES](https://docs.onap.org/en/casablanca/submodules/dcaegen2.git/docs/sections/services/ves-http/)(metrics streaming), [SNMP trap collection](https://docs.onap.org/en/casablanca/submodules/dcaegen2.git/docs/sections/services/snmptrap/) and [others](https://onap.readthedocs.io/en/latest/submodules/dcaegen2.git/docs/sections/architecture.html).
 
 ## SO - Service Orchestration
 The [SO](https://wiki.onap.org/pages/viewpage.action?pageId=4719246) project concerns itself with top level orchestration of network services in ONAP.  The SO conceptually breaks down network functions into "VDUs" (VNF deployment units).  The VDU concept was invented to permit individual VNFs to span multiple compute instances.  Initially the only downstream orchestrator for VDUs was Openstack [HEAT](https://wiki.openstack.org/wiki/Heat).  To enable for more flexibility, the concept of a VDU plugin was introduced with Cloudify being an implementation (along with HEAT).  This enables the greater flexibility of TOSCA and Cloudify plugins, far beyond Openstack, to be brought to bear on the infrastructure orchestration domain.
-<<DIAGRAM>>
+<p align="center">
+<img src="https://github.com/dfilppi/posts/blob/master/images/onap-cloudify/so-cloudify.png">
+</p>
 Also, recent contributions to the SO to introduce an ETSI VNFM adapter will provide another avenue for Cloudify to plug into ONAP via it's own ETSI native API integration (coming later this year) as a VNFM (both vendor specific and generic).
 
 ## OOM - ONAP Operations Manager
