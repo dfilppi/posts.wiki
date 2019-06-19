@@ -17,7 +17,7 @@ The [SO](https://wiki.onap.org/pages/viewpage.action?pageId=4719246) project con
 Also, recent contributions to the SO to introduce an ETSI VNFM adapter will provide another avenue for Cloudify to plug into ONAP via it's own ETSI native API integration (coming later this year) as a VNFM (both vendor specific and generic).
 
 ## CCSDK
-The [CCSDK]() project holds shared libraries and artifacts that are used across ONAP.  Cloudify has a couple of utilities available in CCSDK: the platform base installation, the [DMaaP](https://wiki.onap.org/pages/viewpage.action?pageId=3247130) Cloudify plugin, and the [Helm](https://github.com/helm/helm) Cloudify plugin.
+The [CCSDK](https://wiki.onap.org/display/DW/Common+Controller+SDK+Project+Proposal) project holds shared libraries and artifacts that are used across ONAP.  Cloudify has a couple of utilities available in CCSDK: the platform base installation, the [DMaaP](https://wiki.onap.org/pages/viewpage.action?pageId=3247130) Cloudify plugin, and the [Helm](https://github.com/helm/helm) Cloudify plugin.
 ### Platform base installation
 The platform base installation starts a VM in Openstack and installs a Cloudify manager on it.  The new manager in turn starts three VMs running [Consul](https://www.consul.io/) in high availability mode.  This served as the part of the DCAE platform install through the Casablanca release.
 
@@ -26,3 +26,12 @@ The [DMaaP Cloudify plugin](https://gerrit.onap.org/r/gitweb?p=ccsdk/platform/pl
 
 ### Helm plugin
 The [Helm plugin](https://gerrit.onap.org/r/gitweb?p=ccsdk/platform/plugins.git;a=tree;f=helm;h=945eb3159f61071a348791b1f00d1cf4c3c97e7d;hb=refs/heads/dublin). The helm plugin was intended to support deployment scenario of stand-alone application similar to capability offered under OOM.  With this plugin integration, any charts packaged under ONAP OOM can be deployed through DCAE platform in ONAP. This provides an opportunity for operators  to use a single orchestration through Cloudify for deploying both Helm and TOSCA work flows if required. 
+
+<hr/>
+<h3> References </h3>
+<ul>
+<li><b>DCAE project</b> - [https://wiki.onap.org/display/DW/Data+Collection+Analytics+and+Events+Project](https://wiki.onap.org/display/DW/Data+Collection+Analytics+and+Events+Project)
+<li><b>CLAMP project</b> - [https://wiki.onap.org/display/DW/CLAMP+Project](https://wiki.onap.org/display/DW/CLAMP+Project)
+<li><b>SO project</b> - [https://wiki.onap.org/pages/viewpage.action?pageId=4719246](https://wiki.onap.org/pages/viewpage.action?pageId=4719246)
+<li><b>CCSDK project</b> - [https://wiki.onap.org/display/DW/Common+Controller+SDK+Project+Proposal](https://wiki.onap.org/display/DW/Common+Controller+SDK+Project+Proposal)
+</ul>
