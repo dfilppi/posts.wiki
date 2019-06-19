@@ -27,11 +27,11 @@ The [DMaaP Cloudify plugin](https://gerrit.onap.org/r/gitweb?p=ccsdk/platform/pl
 ### Helm plugin
 The [Helm plugin](https://gerrit.onap.org/r/gitweb?p=ccsdk/platform/plugins.git;a=tree;f=helm;h=945eb3159f61071a348791b1f00d1cf4c3c97e7d;hb=refs/heads/dublin). The helm plugin was intended to support deployment scenario of stand-alone application similar to capability offered under OOM.  With this plugin integration, any charts packaged under ONAP OOM can be deployed through DCAE platform in ONAP. This provides an opportunity for operators  to use a single orchestration through Cloudify for deploying both Helm and TOSCA work flows if required. 
 
-<hr/>
-<h3> References </h3>
-<ul>
-<li><b>DCAE project</b> - [https://wiki.onap.org/display/DW/Data+Collection+Analytics+and+Events+Project](https://wiki.onap.org/display/DW/Data+Collection+Analytics+and+Events+Project)
-<li><b>CLAMP project</b> - [https://wiki.onap.org/display/DW/CLAMP+Project](https://wiki.onap.org/display/DW/CLAMP+Project)
-<li><b>SO project</b> - [https://wiki.onap.org/pages/viewpage.action?pageId=4719246](https://wiki.onap.org/pages/viewpage.action?pageId=4719246)
-<li><b>CCSDK project</b> - [https://wiki.onap.org/display/DW/Common+Controller+SDK+Project+Proposal](https://wiki.onap.org/display/DW/Common+Controller+SDK+Project+Proposal)
-</ul>
+
+***
+
+### References
+* **DCAE project** - [https://wiki.onap.org/display/DW/Data+Collection+Analytics+and+Events+Project](https://wiki.onap.org/display/DW/Data+Collection+Analytics+and+Events+Project)
+* **CLAMP project** - [https://wiki.onap.org/display/DW/CLAMP+Project](https://wiki.onap.org/display/DW/CLAMP+Project)
+* **SO project** - [https://wiki.onap.org/pages/viewpage.action?pageId=4719246](https://wiki.onap.org/pages/viewpage.action?pageId=4719246)
+* **CCSDK project** - [https://wiki.onap.org/display/DW/Common+Controller+SDK+Project+Proposal](https://wiki.onap.org/display/DW/Common+Controller+SDK+Project+Proposal)
