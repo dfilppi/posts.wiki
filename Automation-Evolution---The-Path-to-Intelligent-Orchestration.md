@@ -16,7 +16,7 @@ Declarative languages shine in organizations where a "designer" role, tied to a 
 
 ## TOSCA As A Declarative Meta-Language
 
-TOSCA<sup><a href="#fn2" id="ref2">2</a></sup> is an OASIS project that aspires to "enhance the portability and operation of applications".  TOSCA defines a "blueprint" resource that describes a topology in the application orchestration domain.  The blueprint is the container for a model that describes the application to be orchestrated.  The model is supplied to an "orchestrator", which is not defined by TOSCA.  The blueprint itself specifies the orchestrated elements and their relationships using an extensible language that is object oriented in nature.  The orchestrated elements consist of a vocabulary defined by TOSCA, hence TOSCA is a language for creating declarative domain specific vocabularies (hence "meta-language").  An example of the this is the TOSCA NFV Profile<sup><a href="#fn3" id="ref3">3</a></sub>.  This language is far more general purpose than application modeling.  The "TO" in TOSCA stands for "Topology Orchestration".  This is no accident.  TOSCA expresses the components of an orchestration as geometry, not logic.  This is far easier to understand.  It's the reason you sketch boxes and lines when brainstorming, and not pseudo-code.
+TOSCA<sup><a href="#fn2" id="ref2">2</a></sup> is an OASIS project that aspires to "enhance the portability and operation of applications".  TOSCA defines a "blueprint" resource that describes a topology in the application orchestration domain.  The blueprint is the container for a model that describes the application to be orchestrated.  The model is supplied to an "orchestrator", which is not defined by TOSCA.  The blueprint itself specifies the orchestrated elements and their relationships using an extensible language that is object oriented in nature.  The orchestrated elements consist of a vocabulary defined by TOSCA, hence TOSCA is a language for creating declarative domain specific vocabularies (hence "meta-language").  An example of the this is the TOSCA NFV Profile<sup><a href="#fn3" id="ref3">3</a></subp>.  This language is far more general purpose than application modeling.  The "TO" in TOSCA stands for "Topology Orchestration".  This is no accident.  TOSCA expresses the components of an orchestration as geometry, not logic.  This is far easier to understand.  It's the reason you sketch boxes and lines when brainstorming, and not pseudo-code.
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/declarative/tosca.png"/>
 
@@ -33,5 +33,5 @@ Kubernetes has an opinionated view of infrastructure. In contrast, Cloudify is g
 ## Conclusion
 
 <hr>
-<sup id="fn2">2. <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=tosca">OASIS TOSCA</a><a href="#ref2" title="Jump back to footnote 2 in the text.">↵</a></sup>
-<sup id="fn3">3. <a href="http://docs.oasis-open.org/tosca/tosca-nfv/v1.0/tosca-nfv-v1.0.html" title="Jump back to footnote 3 in the text.">↵</a></sup>
+<sup id="fn2">2. <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=tosca">OASIS TOSCA</a><a href="#ref2" title="Jump back to footnote 2 in the text.">↵</a></sup><br>
+<sup id="fn3">3. <a href="http://docs.oasis-open.org/tosca/tosca-nfv/v1.0/tosca-nfv-v1.0.html" title="Jump back to footnote 3 in the text.">↵</a></sup><br>
