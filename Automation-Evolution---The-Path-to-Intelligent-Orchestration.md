@@ -34,4 +34,4 @@ Kubernetes has an opinionated view of infrastructure. In contrast, Cloudify is g
 
 <hr>
 <sup id="fn2">2. <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=tosca">OASIS TOSCA</a><a href="#ref2" title="Jump back to footnote 2 in the text.">↵</a></sup><br>
-<sup id="fn3">3. <a href="http://docs.oasis-open.org/tosca/tosca-nfv/v1.0/tosca-nfv-v1.0.html" title="Jump back to footnote 3 in the text.">↵</a></sup><br>
+<sup id="fn3">3. <a href="http://docs.oasis-open.org/tosca/tosca-nfv/v1.0/tosca-nfv-v1.0.html">TOSCA NFV Profile</a><a href=#ref3" title="Jump back to footnote 3 in the text.">↵</a></sup><br>
