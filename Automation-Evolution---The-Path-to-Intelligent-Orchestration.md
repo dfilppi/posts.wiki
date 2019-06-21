@@ -20,6 +20,8 @@ TOSCA<sup><a href="#fn2" id="ref2">2</a></sup> is an OASIS project that aspires 
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/declarative/tosca.png"/>
 
+### Modeling
+
 A blueprint/model in TOSCA represents application elements (aka nodes) as "types", although the correct way to think of TOSCA types is as "classes" from the object oriented programming world.  Types have properties and methods/operations.  The methods are callbacks that the orchestrator calls via "workflows".  You could think of operations as serving the same need as Javascript event handlers in a web page.  Operations are grouped into "interfaces".  Workflows typically look for nodes that implement interfaces that they are aware of, and call the related operations in an order dependent on the workflow purpose.  For example, the "install" workflow in Cloudify looks for the "cloudify.interfaces.lifecycle" interface on node instances and calls operations that are defined there, which are specific to the node.  The job of workflows is to build task trees which are optimally executed by the orchestrator.    
 
 The blueprint composes the building blocks or design vocabulary of the target environment in an orchestration.  Each element in the blueprint has its own encapsulated logic that the orchestrator calls at the time appropriate for a certain workflow.  Blueprints themselves are parameterized with inputs and outputs, and are turned into a living runtime model of the orchestrated system, which can respond to events and be manipulated by workflows.
