@@ -36,7 +36,7 @@ The point is not to point out the differences, but the similarities, driven by t
 
 ## Back To The Beginning
 
-So how does this lead to intelligent orchestration?  A model can be understood to be a goal state for a system.  Currently our models are very specific.  Connect router to network.  Connect instance to port.  Even though I haven't specific how to instantiate or connect these in my model, they are still pretty low level.  But what happens when we push the level of abstraction higher.  
+So how does this lead to intelligent orchestration?  A model can be understood to be a goal state for a system.  Currently our models are very specific.  Connect router to network.  Connect instance to port.  Even though I haven't specific how to instantiate or connect these in my model, they are still pretty low level.  But what happens when we push the level of abstraction higher?  TODO ... CONTINUE  
 
 ## Conclusion
 
