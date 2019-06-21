@@ -32,6 +32,12 @@ Kubernetes has an opinionated view of infrastructure. In contrast, Cloudify is g
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/declarative/k8scloudify.png"/>
 
+The point is not to point out the differences, but the similarities, driven by the same concerns.  Model driven application orchestration leads to well defined systems with traditional imperative logic encapsulated (either in TOSCA workflows or Kubernetes operators).
+
+## Back To The Beginning
+
+So how does this lead to intelligent orchestration?  A model can be understood to be a goal state for a system.  Currently our models are very specific.  Connect router to network.  Connect instance to port.  Even though I haven't specific how to instantiate or connect these in my model, they are still pretty low level.  But what happens when we push the level of abstraction higher.  
+
 ## Conclusion
 
 <hr>
