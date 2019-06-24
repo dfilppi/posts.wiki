@@ -10,7 +10,7 @@ Declarative programming provides yet another layer of abstraction beyond APIs wh
 
 So why is that important?  Declarative languages can bridge the gap between programmers and non-programmers, which can make system design more accessible and understandable.  The "declaration" (sometimes called model or intent) of the designer is interpreted by an imperative engine specific to the problem domain.  In the case of SQL, a query planner evaluates SQL and produces a database specific set of commands.  In the case HTML, the browser engine produces a series of drawing commands, and supplies events.  Likewise, Kubernetes resource descriptors are interpreted by controllers (e.g. the scheduler) to perform complex operations in the Kubernetes environment.
 
-Declarative languages shine in organizations where a "designer" role, tied to a platform with a limited number of options, are paired.  The declarative vocabulary of the target environment can be tailored for the particular technology stack and business case.  In these kinds of environments, the palette of options can be constrained, and the repetitive work of service orchestration can be automated.  A concrete use case is telecom service provider, which has a defined technology stack, and must perform service onboarding on a regular basis.  So how is this symbolic vocabulary defined?
+Declarative languages shine in organizations where a "designer" role, tied to a platform with a limited number of options, are paired.  The declarative vocabulary of the target environment can be tailored for the particular technology stack and business case.  In these kinds of environments, the palette of options can be constrained, and the repetitive work of service orchestration can be automated.  A concrete use case is a telecom service provider, which has a defined technology stack, and must perform service onboarding on a regular basis.  So how is this symbolic vocabulary defined?
 
 ## TOSCA As A Declarative Meta-Language
 
@@ -36,7 +36,9 @@ The point is not to point out the differences, but the similarities, driven by t
 
 ## Back To The Beginning
 
-So how does this lead to intelligent orchestration?  A model can be understood to be a goal state for a system.  Currently our models are very specific.  Connect router to network.  Connect instance to port.  Even though I haven't specific how to instantiate or connect these in my model, they are still pretty low level.  But what happens when we push the level of abstraction higher?  TODO ... CONTINUE  
+So how does this lead to intelligent orchestration?  A model can be understood to be a goal state for a system.  Currently our models are very specific.  Connect router to network.  Connect instance to port.  Even though I haven't specific how to instantiate or connect these in my model, they are still pretty low level.  But what happens when we push the level of abstraction higher?  That means relying more on the orchestrator to fill in the blanks.  I may start with:
+   
+<img src="https://github.com/dfilppi/posts/blob/master/images/declarative/simple-router.png"/>
 
 ## Conclusion
 
