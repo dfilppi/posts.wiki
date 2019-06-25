@@ -42,7 +42,7 @@ So how does this lead to intelligent orchestration?  A model can be understood t
 
 Image "Router X" here is a specific router model.  The orchestrator has all information directly from the topology of the model.  The next level of abstraction is just providing routing requirements, and let the orchestrator pick the best one base on them:
 
-<img src="https://github.com/dfilppi/posts/blob/master/images/declarative/reqscaps.png"/>
+<img src="https://github.com/dfilppi/posts/blob/master/images/declarative/reqcaps.png"/>
 
 This is the idea behind requirements and capabilities in TOSCA.  The orchestrator fulfills requirements, not specifications.  It does this by consulting an internal repository of node types.  Note the terminology "requirements", as it indicates the direction of intelligent orchestration.  Another necessary contributor to intelligent orchestration is "policies".  Policies refer to modes of operation and guidelines set prior to orchestration fulfillment.  TOSCA leaves policies very open ended.  An orchestrator might pre-define generic policies for security, placement, scaling, cost etc.  A custom policy might advise the router selection process above and limit the candidate list based on some arbitrary criteria.  Policies are a way of addressing cross cutting concerns and injecting more intelligence into the system.
   
