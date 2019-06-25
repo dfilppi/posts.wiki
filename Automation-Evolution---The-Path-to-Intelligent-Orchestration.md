@@ -52,12 +52,25 @@ Image "Router X" here is a specific router model.  The orchestrator has all info
 <img src="https://github.com/dfilppi/posts/blob/master/images/declarative/reqcaps.png"/>
 
 This is the idea behind requirements and capabilities in TOSCA.  The orchestrator fulfills requirements, not specifications.  It does this by selecting the best match from predefined types.  Pay close attention to the terminology "requirements", as it indicates the direction of intelligent orchestration.
-But we can go much further, depending on the intelligence of the orchestrator.  The path is through the idea of requirements.  As the requirements become higher level, the intelligence of the orchestrator must either increase, or it must be highly opinionated so that there is only one choice.  Lets think about the requirements for an SD-WAN system.  SD-WAN delivered flexibility and efficiency for WAN connections.  
 
-Another necessary contributor to intelligent orchestration is "policies".  Policies refer to modes of operation and operational guidelines set prior to orchestration fulfillment.  TOSCA leaves policies very open ended.  An orchestrator might pre-define generic policies for security, placement, scaling, cost etc.  A custom policy might advise the router selection process above and limit the candidate list based on some arbitrary criteria.  Policies are a way of addressing cross cutting concerns and injecting more intelligence into the system.  They can be applied at different levels of abstraction (types, instances, blueprints, everything).  Policies themselves are a form of abstraction, albeit at a higher level than individual type abstractions.  
+But we can go much further, depending on the intelligence of the orchestrator.  The path is through the idea of requirements.  As the requirements become higher level, the intelligence of the orchestrator must either increase, or it must be highly opinionated so that there is only one choice.  Lets think about the requirements for an SD-WAN system.  SD-WAN delivered flexibility and efficiency for WAN connections using software defined networking.  Some example requirements: for live video applications, connect a central office and branch office via the highest bandwidth connection with highest consistency (MPLS), for voice use LTE, and for anything else use the internet.  There are a ton of other detailed requirements in a real system, but we'll ignore those.  
+
+Given the requirements, the first question is: what vocabulary do I want to use to describe it?  TOSCA can model entities at any level of abstraction, so you can really think hard about the requirements directly.  I may have a team creating assembling such abstractions into blueprints frequently.  What do they really need to know to do their job?  First of all, there are a limited number of components available to accomplish the requirements.  So the default approach is to create TOSCA types to represent each one.  This would give the orchestration designer the greatest flexibility, but also the highest complexity.
+
+<<IMAGE COMPLEX LIST OF TYPES>>
+
+If we crank the abstraction up a notch, we can potentially abstract away unimportant functionality to provide a simplified menu.
+
+<<IMAGE SIMPLIFIED LIST OF TYPES>>
+
+By doing so, we restrict options with the benefit of higher productivity.  In practice we may need both levels, since there may be edge cases that require low level control.
+
+Now consider a truly intelligent orchestrator.  An intelligent orchestrator would consume the original requirements directly and emit the orchestration.  It would have a concept of the target environment, the capabilities of the various networks, and the capabilities of the various other components.  It would select MPLS because it best fit the requirement for video traffic, not because somebody modeled it.  We're not there yet.  But such a system could reason about the world if modeled in a declarative fashion.  To reach this level of automation, not only the problem has to be modeled, but also the target environment.  Such automation is not going to emerge from analyzing collections of shell scripts or other imperative artifacts.
+
+### Policies
+
+Another necessary contributor to intelligent orchestration is "policies".  Policies refer to modes of operation and operational guidelines set prior to orchestration fulfillment.  TOSCA leaves policies very open ended.  An orchestrator might pre-define generic policies for security, placement, scaling, cost etc.  A custom policy might advise the router selection process above and limit the candidate list based on some arbitrary criteria, or it might limit access for a class of users when configuring the MPLS connection above.  Policies are a way of addressing cross cutting concerns and injecting more intelligence into the system.  They can be applied at different levels of abstraction (types, instances, blueprints, everything).  Policies themselves are a form of abstraction, albeit at a higher level than individual type abstractions.  
   
-
-
 ## Conclusion
 
 <hr>
