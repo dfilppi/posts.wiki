@@ -57,11 +57,11 @@ But we can go much further, depending on the intelligence of the orchestrator.  
 
 Given the requirements, the first question is: what vocabulary do I want to use to describe it?  TOSCA can model entities at any level of abstraction, so you can really think hard about the requirements directly.  I may have a team creating assembling such abstractions into blueprints frequently.  What do they really need to know to do their job?  First of all, there are a limited number of components available to accomplish the requirements.  So the default approach is to create TOSCA types to represent each one.  This would give the orchestration designer the greatest flexibility, but also the highest complexity.
 
-<img src="https://github.com/dfilppi/posts/blob/master/images/declarative/components1.png"/>
+<img width=600 src="https://github.com/dfilppi/posts/blob/master/images/declarative/components1.png"/>
 
 The designer has a full palette of options based on the available technology stack, and assembles the orchestration from them.  This is sufficient for many real world scenarios.  This is a simplified view to communicate a point, but imaging my stack consisted of dozens or hundreds of potential selections.  We can crank up the type abstractions a bit more to yield more simplicity for the designer.
 
-<<IMAGE SIMPLIFIED LIST OF TYPES>>
+<img width=600 src="https://github.com/dfilppi/posts/blob/master/images/declarative/components2.png"/>
 
 By doing so, we restrict options with the benefit of higher productivity.  In practice we may need both levels, since there may be edge cases that require low level control.
 
