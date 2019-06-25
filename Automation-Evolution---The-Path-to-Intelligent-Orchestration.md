@@ -59,7 +59,7 @@ Given the requirements, the first question is: what vocabulary do I want to use 
 
 <img src="https://github.com/dfilppi/posts/blob/master/images/declarative/components1.png"/>
 
-If we crank the abstraction up a notch, we can potentially abstract away unimportant functionality to provide a simplified menu.
+The designer has a full palette of options based on the available technology stack, and assembles the orchestration from them.  This is sufficient for many real world scenarios.  This is a simplified view to communicate a point, but imaging my stack consisted of dozens or hundreds of potential selections.  We can crank up the type abstractions a bit more to yield more simplicity for the designer.
 
 <<IMAGE SIMPLIFIED LIST OF TYPES>>
 
