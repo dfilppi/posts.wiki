@@ -36,7 +36,14 @@ The point is not to point out the differences, but the similarities, driven by t
 
 ## Back To The Beginning
 
-So how does this lead to intelligent orchestration?  A model can be understood to be a goal state for a system.  Currently our models are very specific.  Connect router to network.  Connect instance to port.  Even though I haven't specific how to instantiate or connect these in my model, they are still pretty low level.  But what happens when we push the level of abstraction higher?  That means relying more on the orchestrator to fill in the blanks.  I may start with:
+### Abstraction/Intelligence Continuum
+
+There are three factors at play in orchestration automation: abstraction, intelligence and complexity.  The first two are remedies for the last.  If I have a very limited complexity (AKA choices or flexibility), I don't need much abstraction or intelligence in the system.  This is just traditional rote programming to fixed requirements.  If I want flexibility in a problem space with many choices, then I must pay for it with increased abstraction, intelligence, or complexity.  Increasing abstraction is a traditional way to combat complexity, but has it's [limits](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/).  Abstractions are approximations by nature, and typically hide complexity, but also functionality.  They are, in a sense trading ignorance for simplicity.  System intelligence lets us push back against functionality loss by being able to apply "intent" at a low level of abstraction. 
+ Think of intelligence in this context as a range from heuristics up to automated reasoning.  A sufficiently intelligent system wouldn't even use abstractions.  Intelligence delivers a different kind of abstraction, one that shortens the distance between requirements and implementation.
+
+<img src="https://github.com/dfilppi/posts/blob/master/images/declarative/complexity.png"/>
+
+So how does this lead to intelligent orchestration?  A model can be understood to be a goal state for a system.  Currently our example models are very specific.  Connect router to network.  Connect instance to port.  Even though I haven't specific how to instantiate or connect these in my model, they are still pretty low level.  But what happens when we push the level of abstraction higher?  That means relying more on the orchestrator to fill in the blanks.  I may start with:
    
 <img src="https://github.com/dfilppi/posts/blob/master/images/declarative/simple-router.png"/>
 
@@ -45,10 +52,11 @@ Image "Router X" here is a specific router model.  The orchestrator has all info
 <img src="https://github.com/dfilppi/posts/blob/master/images/declarative/reqcaps.png"/>
 
 This is the idea behind requirements and capabilities in TOSCA.  The orchestrator fulfills requirements, not specifications.  It does this by selecting the best match from predefined types.  Pay close attention to the terminology "requirements", as it indicates the direction of intelligent orchestration.
-
-Another necessary contributor to intelligent orchestration is "policies".  Policies refer to modes of operation and guidelines set prior to orchestration fulfillment.  TOSCA leaves policies very open ended.  An orchestrator might pre-define generic policies for security, placement, scaling, cost etc.  A custom policy might advise the router selection process above and limit the candidate list based on some arbitrary criteria.  Policies are a way of addressing cross cutting concerns and injecting more intelligence into the system.
-  
 But we can go much further, depending on the intelligence of the orchestrator.  The path is through the idea of requirements.  As the requirements become higher level, the intelligence of the orchestrator must either increase, or it must be highly opinionated so that there is only one choice.  Lets think about the requirements for an SD-WAN system.  SD-WAN delivered flexibility and efficiency for WAN connections.  
+
+Another necessary contributor to intelligent orchestration is "policies".  Policies refer to modes of operation and operational guidelines set prior to orchestration fulfillment.  TOSCA leaves policies very open ended.  An orchestrator might pre-define generic policies for security, placement, scaling, cost etc.  A custom policy might advise the router selection process above and limit the candidate list based on some arbitrary criteria.  Policies are a way of addressing cross cutting concerns and injecting more intelligence into the system.  They can be applied at different levels of abstraction (types, instances, blueprints, everything).
+  
+
 
 ## Conclusion
 
