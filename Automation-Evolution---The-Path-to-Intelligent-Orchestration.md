@@ -67,14 +67,18 @@ In this example, the individual types have been combined.  This is not always po
 
 <img width=100/><img width=500 src="https://github.com/dfilppi/posts/blob/master/images/declarative/minimal.png"/>
 
+Now we're well down the abstraction rabbit hole.  Instead of modeling individual components, I model sites and the relationships between them.  Recall that each element has it's own configuration properties and lifecycle logic.  In this example, it's the *relationship* itself that drives the orchestration.  In TOSCA, relationships are first class entities in their own right, with no less power than types.  What I've really done is cranked up the abstraction at the cost of flexibility.  If there are few choices, or very well defined limited combinations of choices (perhaps blueprints in their own right), about how the underlying site connection is configured, then we won't get into trouble pursuing this route.  There are advantages to pushing in this extreme direction: 
+* simplicity - can't get much simpler
+* standardization - reducing choices reduces errors
+* security - easier to vet simple orchestrations using certified components
+
 Now consider a truly intelligent orchestrator.  An intelligent orchestrator would consume the original requirements directly and emit the orchestration.  It would have a concept of the target environment, the capabilities of the various networks, and the capabilities of the various other components.  It would select MPLS because it best fit the requirement for video traffic, not because somebody modeled it.  We're not there yet.  But such a system could reason about the world if modeled in a declarative fashion.  To reach this level of automation, not only the problem has to be modeled, but also the target environment.  Such automation is not going to emerge from analyzing collections of shell scripts or other imperative artifacts.
 
-
-<< IMAGE: REQUIREMENTS -> ENVIRONMENT REASONING >>
+<img width=100/><img width=500 src="https://github.com/dfilppi/posts/blob/master/images/declarative/intelligent.png"/>
 
 ### Policies
 
-Another necessary contributor to intelligent orchestration is "policies".  Policies refer to modes of operation and operational guidelines set prior to orchestration fulfillment.  TOSCA leaves policies very open ended.  An orchestrator might pre-define generic policies for security, placement, scaling, cost etc.  A custom policy might advise the router selection process above and limit the candidate list based on some arbitrary criteria, or it might limit access for a class of users when configuring the MPLS connection above.  Policies are a way of addressing cross cutting concerns and injecting more intelligence into the system.  They can be applied at different levels of abstraction (types, instances, blueprints, everything).  Policies themselves are a form of abstraction, albeit at a higher level than individual type abstractions.  
+The last contributor to intelligent orchestration discussed here is "policies".  Policies refer to modes of operation and operational guidelines set prior to orchestration fulfillment.  TOSCA leaves policies very open ended.  An orchestrator might pre-define generic policies for security, placement, scaling, cost etc.  A custom policy might advise the router selection process above and limit the candidate list based on some arbitrary criteria, or it might limit access for a class of users when configuring the MPLS connection above.  It might define the application bandwidth requirement threshold for using MPLS.  Policies are a way of addressing cross cutting concerns and injecting more intelligence into the system.  They can be applied at different levels of abstraction (types, instances, blueprints, everything).  Policies themselves are a form of abstraction, albeit at a higher level than individual type abstractions.  
   
 ## Conclusion
 
