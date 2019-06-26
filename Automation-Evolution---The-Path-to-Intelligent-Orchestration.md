@@ -63,7 +63,9 @@ The designer has a full palette of options based on the available technology sta
 
 <img width=600 src="https://github.com/dfilppi/posts/blob/master/images/declarative/components2.png"/>
 
-By doing so, we restrict options with the benefit of higher productivity.  In practice we may need both levels, since there may be edge cases that require low level control.
+In this example, the individual types have been combined.  This is not always possible, depending on the configuration attributes and needs of the implementation.  Rather than selecting from a palette of different firewall vendors, the designer sees just one generic function, and plugs it in.  The actual implementation can be selected by a policy, or by a requirements/capabilities match as in the earlier example.  In practice we may need both levels of abstraction available, since there may be edge cases that require low level control.  We can go further.
+
+<< IMAGE: SITE ADDITION EXPRESSED SOLELY AS A RELATIONSHP >>
 
 Now consider a truly intelligent orchestrator.  An intelligent orchestrator would consume the original requirements directly and emit the orchestration.  It would have a concept of the target environment, the capabilities of the various networks, and the capabilities of the various other components.  It would select MPLS because it best fit the requirement for video traffic, not because somebody modeled it.  We're not there yet.  But such a system could reason about the world if modeled in a declarative fashion.  To reach this level of automation, not only the problem has to be modeled, but also the target environment.  Such automation is not going to emerge from analyzing collections of shell scripts or other imperative artifacts.
 
